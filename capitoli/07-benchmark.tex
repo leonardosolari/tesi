@@ -1,0 +1,69 @@
+\chapter[Criticità dei benchmark]{Criticità Attuali nella Valutazione dell'IA tramite Benchmark}
+\label{cap:benchmark}
+
+La crescente complessità e l'adozione sempre più diffusa dei modelli basati su Intelligenza Artificiale, e in particolar modo dei \textit{Large Language Model}, hanno rivelato che gli attuali strumenti volti alla loro valutazione, ovvero i \textbf{benchmark}, presentano significative criticità. 
+
+Questo capitolo si propone di approfondire tali problematiche, analizzando come le pratiche di \textit{benchmarking} attualmente utilizzate possano talvolta ostacolare una valutazione accurata ed efficace delle prestazioni, delle capacità e della sicurezza del modello in esame nel mondo reale. Nel lavoro svolto da Eriksson \textit{et al.} \cite{eriksson_trust_2025} viene eseguita un'attenta analisi della letteratura riguardante questo argomento e vengono identificate tutte le ragioni per le quali le sopracitate criticità si verificano, organizzate in una tassonomia composta da nove categorie che verranno di seguito illustrate:
+
+\begin{enumerate}
+	\item \textbf{Problemi nella raccolta, annotazione e documentazione dei dati}: 
+	
+	La robustezza dei benchmark è spesso compromessa da limiti riscontrati nella raccolta, nell'annotazione e nella documentazione dei \textbf{dataset} utilizzati. Spesso le origini dei dati sono poco chiare, e tale problema viene accentuato dal basso livello di riconoscimento del lavoro sui dataset nella ricerca. \cite{eriksson_trust_2025}
+	
+	In particolar modo nei modelli linguistici, i benchmark variano ampiamente in criteri di costruzione e annotazione, rendendo difficili confronti riproducibili. Molti dei dataset utilizzati si basano su \textit{crowdsourcing} o su esempi sintetici che mancano della complessità del linguaggio reale e che possono risultare rumorosi o ricchi di \textit{bias}, riducendo la validità dei risultati ottenuti e rischiando talvolta di accentuare conoscenze errate su cosa sia realmente il linguaggio rispettoso o irrispettoso. \cite{mohammadi2025}
+	
+	La scarsa attenzione nella creazione dei dataset può inoltre portare i modelli ad utilizzare peculiarità sconosciute o segnali spuri nei dati di addestramento, anziché risolvere il compito per il quale erano stati progettati. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Debole validità del costrutto e affermazioni epistemologiche}: 
+	
+	I benchmark spesso non misurano realmente ciò che affermano di misurare, soffrendo quindi di scarsa validità di costrutto, specialmente quando promettono di valutare capacità generali o universali. Concetti complessi come stereotipi o linguaggio offensivo rimangono spesso privi di una definizione precisa, generando fallimenti logici e conflitti nell'interpretazione. \cite{eriksson_trust_2025}
+	
+	Nel contesto dei LLM, i benchmark spesso si concentrano su compiti specifici, come per esempio il rilevamento di \textit{hate speech}, rendendo difficile confrontare le prestazioni di modelli diversi in modo coerente e slegato dal compito. \cite{mohammadi2025}
+	
+	Spesso inoltre molti dataset rappresentano dei surrogati inadeguati per quello che dovrebbero misurare, come per esempio nel caso di utilizzo di post online utilizzati per valutare aspetti legati all'etica.
+	
+	\item \textbf{Contesto e lacune socioculturali}:
+	
+	Il contesto sociale, economico e culturale nel quale i benchmark vengono creati, utilizzati e mantenuti risulta un elemento cruciale. La ricerca qualitativa ha infatti dimostrato che questi sono profondamente influenzati da ipotesi, impegni e dipendenze condivise e arbitrarie. Sono state identificate alcune lacune e una mancanza di considerazione per l'utilità a valle come una preoccupazione nel \textit{benchmarking} dell'IA. Spesso infatti non è chiaro chi dovrebbe preoccuparsi dei risultati della valutazione dei benchmark e di come questi dovrebbero essere utilizzati nella pratica. È stato per esempio dimostrato che in ambito medico la maggior parte dei benchmark non riusciva a soddisfare le esigenze dei professionisti medici e che valutazioni per i compiti più richiesti erano completamente assenti. Questo può suggerire che disallineamenti simili tra le pratiche di \textit{benchmarking} e le priorità reali per l'automazione tramite IA probabilmente esistono anche in altri domini. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Diversità e portata limitate}:
+	
+	Le attuali pratiche di utilizzo dei benchmark soffrono spesso di problemi legati alla diversità. Una vasta maggioranza di essi infatti si concentra sul testo, mentre altre modalità come generazione di audio, video e immagini restano spesso non esaminate. Questa concentrazione è problematica in quanto gli attuali modelli supportano sempre di più la \textit{multimodalità}. Mancano inoltre benchmark che affrontino la privacy degli utenti e aspetti come la violazione del copyright e l'interpretabilità, e quelli esistenti sono quasi sempre incompleti. È inoltre da segnalare una particolare tendenza all'utilizzo di un numero sempre minore di dataset e benchmark, peraltro creati da ricercatori appartenenti ad una cerchia ristretta di istituzioni, sollevando naturalmente interrogativi sulla scarsa diversificazione di rappresentazione nella progettazione. \cite{eriksson_trust_2025}
+	
+	Nell'ambito dei benchmark per il rilevamento del linguaggio dei LLM, si nota che questi spesso si concentrano strettamente su fenomeni linguistici molto specifici o su determinate categorie sociali, rendendo difficile la valutazione delle capacità di un modello di gestire la complessità e la variabilità culturale del linguaggio nel mondo reale. \cite{mohammadi2025}
+	
+	Un'altra criticità è rappresentata dal fatto che, sebbene la maggior parte dei benchmark sia progettata per indicare il successo da parte di un modello, spesso rivelano poco o nulla sui suoi modi specifici di commettere errori, fattore che sarebbe invece cruciale dal punto di vista della sicurezza e dell'applicazione delle politiche. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Radici economiche, competitive e commerciali}:
+	
+	I benchmark orientati alle capacità sono profondamente radicati nelle strategie di marketing aziendale e svolgono un ruolo fondamentale nell'aumentare l'attenzione e l'entusiasmo nei confronti dell'IA, mettendo in risalto le caratteristiche che permettono ad un modello di superare i suoi concorrenti e attirando di conseguenza clienti e investitori. Molti benchmark hanno origine dalle industrie e sono incentrati su compiti con un alto potenziale di ricompensa economica, anziché concentrarsi su obiettivi come l'etica e la sicurezza. \cite{eriksson_trust_2025}
+	
+	I rischi associati alle radici competitive e commerciali dei benchmark sono stati ulteriormente collegati alla crescente influenza dell'industria nella ricerca sull'IA. Gli attuali task utilizzati per la valutazione sono particolarmente legati ai modelli di IA sviluppati nell'industria, il cui accesso a infrastrutture dati, potenza di calcolo, dataset di rilievo e ricercatori qualificati supera di gran lunga le disponibilità presenti nel mondo accademico. Ciò potrebbe potenzialmente soffocare valutazioni dell'Intelligenza Artificiale robuste e ostacolare lo sviluppo di modelli che aderiscono a scopi e obiettivi diversi da quelli commerciali. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Manipolazione e misura che diventa obiettivo}:
+	
+	Si è notato che esistono forti incentivi a "truccare" i test. Per esempio i modelli linguistici sono stati ottimizzati per rispondere correttamente a domande a risposta multipla, spesso parte integrante dei benchmark più utilizzati, e per simulare l'allineamento con obiettivi etici o di sicurezza. Un motivo per cui questo può avvenire consiste nel fatto che gli utilizzatori dei benchmark raramente forniscono i dati necessari per convalidare e replicare i risultati dei loro test, rendendo necessario accedere a informazioni su tutti gli aspetti della procedura di valutazione. \cite{eriksson_trust_2025}
+	
+	Inoltre, un problema sempre più discusso è quello della contaminazione dei dati, ovvero il rischio che i modelli abbiano "ingerito", intenzionalmente o meno, i dataset utilizzati nei benchmark durante la fase di addestramento, mettendo seriamente in discussione l'integrità dei test. Ciò può portare a problemi come \textit{overfitting} e memorizzazione e alla creazione di modelli con bassa capacità di generalizzazione, che funzionano quindi molto bene su compiti "familiari" ma che falliscono in altri compiti con difficoltà simile. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Dubbia validazione della comunità e dipendenze di percorso}:
+	
+	È stato dimostrato che i benchmark talvolta raggiungono uno status di standard a causa della cultura e della logica delle citazioni accademiche. Insieme a modelli di IA nuovi o aggiornati vengono infatti comunemente introdotti nuovi benchmark, e se il modello acquista una particolare popolarità anche il benchmark può essere ampiamente citato e diffuso come effetto secondario, anche se gli sviluppatori non intendevano o non si aspettavano che questo diventasse uno standard. \cite{eriksson_trust_2025}
+	
+	Ciò che spesso manca è l'argomentazione del perchè un buon punteggio su un particolare benchmark costituisca un progresso, e verso che cosa. I test dominanti creano delle "dipendenze di percorso" che rafforzano determinate metodologie e obiettivi di ricerca, soffocando quelli che non si allineano con essi. I ricercatori sono infatti tenuti a dimostrare regolarmente le prestazioni dei modelli sui benchmark dominanti, ignorando il fatto che test più specifici per l'attività in esame possano essere tecnicamente più appropriati. C'è quindi il rischio che vengano privilegiati meccanismi di valutazione immediati, espliciti, formali, quantitativi e facilmente interpretabili che danno priorità ad uno o pochi valori a scapito di una visione più ampia e complessa del progresso scientifico. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Sviluppo rapido dell'IA e saturazione dei benchmark}: 
+	
+	Poiché le capacità dei modelli di IA sono aumentate esponenzialmente nell'ultimo decennio, è stato dimostrato che molti benchmark sono vecchi e progettati per testare modelli molto più semplici di quelli attualmente in uso. \cite{eriksson_trust_2025}. La tendenza dei modelli di IA di superare facilmente i benchmark è stata descritta come un problema di saturazione e implica che un test non riflette più le reali capacità del modello. \cite{ott_mapping_2022}
+	
+	Viene inoltre sottolineato che molti framework di benchmark sono lenti e complicati da implementare, portando a processi di valutazione che possono durare settimane o mesi, e ostacolando quindi un feedback tempestivo sui rischi per la sicurezza dei modelli di IA, i quali invece vengono sviluppati ed entrano nei mercati con velocità molto maggiore. \cite{eriksson_trust_2025}
+	
+	\item \textbf{Complessità dell'IA e "unknown unknowns"}: 
+	
+	Un'ultima questione discussa in relazione ai benchmark riguarda la complessità dell'Intelligenza Artificiale e la difficoltà fondamentale di prevedere quali rischi, pericoli e minacce i modelli potrebbero rappresentare per la società. Secondo gli autori, la mancanza di comprensione generale delle capacità emergenti e sempre maggiori dell'IA e le limitazioni naturali della conoscenza da parte dei creatori dei benchmark su un numero potenzialmente infinito di domini e compiti, potrebbero portare ad approcci troppo generalisti non in grado di affrontare i requisiti di settori critici come la sicurezza o la sanità. Le valutazioni dei modelli sono rese ulteriormente complicate dalla potenziale presenza di vulnerabilità sconosciute e latenti che rendono difficile distinguere tra ciò che è effettivamente sicuro e ciò che lo appare ma non lo è. \cite{eriksson_trust_2025}
+	
+
+	
+ 
+	
+\end{enumerate}

@@ -1,0 +1,42 @@
+\section{Dimensioni di Valutazione}
+
+\begin{frame}{Le Dimensioni della Qualità}
+	La qualità di un sistema IA è un concetto multidimensionale. Alcune dimensioni fondamentali sono:
+	\begin{itemize}
+		\item \textbf{Idoneità Funzionale:} Accuratezza, Precisione, Richiamo.
+		\item \textbf{Affidabilità e Robustezza:} Capacità di resistere a dati rumorosi o imprevisti.
+		\item \textbf{Trasparenza e Spiegabilità (XAI):} Comprendere \textit{perché} il modello prende una certa decisione.
+		\item \textbf{Equità (Fairness):} Assenza di pregiudizi (bias) e discriminazioni.
+		\item \textbf{Sicurezza:} Protezione da attacchi e manipolazioni.
+	\end{itemize}
+\end{frame}
+
+% ==================================================================
+% SLIDE 2: TABELLA PER TASSONOMIA PER CATEGORIA DI QUALITÀ (CORRETTA)
+% Sostituire il codice precedente con questo in sections/05-tassonomie.tex
+% ==================================================================
+\begin{frame}{Metriche Esemplificative}
+	\scriptsize % Qui usiamo un font ancora più piccolo data la densità di informazioni
+	\renewcommand{\arraystretch}{1.2}
+	\rowcolors{2}{statalegrey}{white}
+	\begin{tabularx}{\textwidth}{@{}lll@{}}
+		\toprule
+		\textbf{Macro-area} & \textbf{Dimensione di Qualità} & \textbf{Esempi di Metriche Quantitative/Qualitative} \\
+		\midrule
+		\multirow{3}{*}{\textbf{Performance}} & Idoneità Funzionale & Accuratezza, Precisione, F1-Score, MSE, BLEU \\
+		& Efficienza e Impatto Amb. & Latenza, Throughput, Utilizzo CPU, Carbon Footprint \\
+		& Manutenibilità e Scalab. & Complessità Ciclomatica, Qualità del codice \\
+		\midrule
+		\multirow{5}{*}{\textbf{Affidabilità}} & Affidabilità & Mean Time Between Failures (MTBF), MTTR \\
+		& Robustezza & Stabilità del modello, Analisi di sensitività \\
+		& Sicurezza (Security) & Controllabilità accessi, Correttezza cifratura \\
+		& Protezione (Safety) & Numero di incidenti, Capacità di avviso di pericolo \\
+		& Portabilità e Compatibilità & Metriche di adattabilità, interoperabilità, coesistenza \\
+		\midrule
+		\multirow{4}{*}{\textbf{Etica}} & Usabilità & Apprendibilità, Operabilità, Accessibilità \\
+		& Trasparenza e Spiegab. & Metriche XAI (es. Infidelity), Valutazione umana \\
+		& Equità (Fairness) & Disparità di trattamento, Pari opportunità \\
+		& Responsabilità & Analisi di conformità, Attribuzione giuridica \\
+		\bottomrule
+	\end{tabularx}
+\end{frame}

@@ -1,0 +1,202 @@
+\chapter[Metriche e dimensioni di valutazione]{Metriche per la definizione delle dimensioni di valutazione}
+\label{cap:dimensioni}
+
+Come è emerso dall'analisi della letteratura disponibile, le metriche per la valutazione dei sistemi basati su intelligenza artificiale sono suddivisibili in diverse dimensioni, ciascuna focalizzata su un aspetto specifico della qualità del sistema. È quindi opportuno definire in cosa consistono le più comuni dimensioni usate per determinare la qualità di un sistema basato su IA e, ove possibile, quali metriche vengono usate nel concreto per misurare queste dimensioni.
+
+\begin{itemize}
+	\item \textbf{Idoneità Funzionale}: si riferisce al grado secondo il quale il sistema soddisfa i requisiti per i quali è stato progettato. Questo può includere previsioni accurate e affidabili e la capacità di adattarsi ed elaborare dati in input complessi. Per garantire l'idoneità funzionale è necessaria un'approfondita validazione degli algoritmi di apprendimento e un'adeguata selezione dei dati su cui vengono addestrati i modelli.
+	
+	Per via del ruolo centrale che ha ricoperto durante tutto il corso dello sviluppo di software basato su intelligenza artificiale e che tuttora ricopre, l'idoneità funzionale è probabilmente la dimensione tra quelle individuate che presenta più sfaccettature e che presenta il maggiore numero di metriche quantitative per essere misurata. È possibile suddividere queste ultime in funzione del compito per cui il modello valutato è stato progettato. I più comuni sono: 
+	
+	\begin{itemize}
+		\item \textbf{Compiti di classificazione} \footnote{\\ VP = Veri Positivi \\ VN = Veri Negativi \\ FP = Falsi Positivi \\ FN = Falsi Negativi}:
+			\begin{enumerate}
+				\item \textbf{Accuratezza}: Misura la proporzione delle previsioni corrette, sia positive che negative, rispetto al totale delle previsioni, sia positive che negative, rispetto al totale delle previsioni. È una metrica utile quando le classi sono bilanciate, ma può risultare fuorviante se una classe è molto più frequente rispetto all’altra. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{Accuratezza} =  \frac{VP + VN}{VP + VN + FP + FN}
+				\end{equation*}
+				
+				\item \textbf{Precisione}: Misura la proporzione di veri positivi rispetto a tutte le previsioni positive. È particolarmente utile quando si vuole minimizzare il numero di falsi positivi, come nel caso di rilevamento di una classe critica. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{Precisione} = \frac{VP}{VP + FP}
+				\end{equation*}
+				
+				\item \textbf{Richiamo}: Misura la proporzione di veri positivi rispetto a tutti i casi effettivamente positivi. È importante per capire quanto il modello riesca a identificare correttamente gli esempi della classe positiva, ed è cruciale quando l’errore sui falsi negativi deve essere minimizzato. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{Richiamo} = \frac{VP}{VP + FN}
+				\end{equation*}
+				
+				\item \textbf{F1-Score}: È un indicatore calcolato come la media armonica tra precisione e richiamo. È particolarmente utile quando si cerca un equilibrio tra precisione e richiamo, soprattutto in casi di classi sbilanciate. Un F1-score elevato indica che il modello ha buone performance sia in termini di precisione che di richiamo. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{F1-Score} = 2 \cdot \frac{\text{Precisione} \cdot \text{Richiamo}}{\text{Precisione} + \text{Richiamo}}
+				\end{equation*}
+				
+				\item \textbf{Specificità}: Misura la proporzione di veri negativi rispetto a tutti i casi effettivamente negativi. La specificità indica quanto il modello sia accurato nel riconoscere correttamente i casi negativi, e può essere importante in contesti dove l’identificazione di falsi positivi è particolarmente critica. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{Specificità} = \frac{VN}{VN + FP}
+				\end{equation*}
+				
+				\item \textbf{Tasso di Errore}: Rappresenta la proporzione delle previsioni errate rispetto al totale delle previsioni. È complementare all’accuratezza. \cite{ceravolo2025}
+				\begin{equation*}
+					\text{Tasso di Errore} = \frac{FP + FN}{VP + VN + FP + FN}
+				\end{equation*}
+			\end{enumerate}
+		
+		
+		\item \textbf{Compiti di regressione}:
+			\begin{enumerate}
+				\item \textbf{Errore Quadratico Medio (MSE)}: Quantifica il grado in cui la linea di regressione si adatta ai dati e consente di fare previsioni affidabili. Valori bassi indicano un miglior adattamento del modello ai dati. \cite{handelman_peering_2019}
+				\item \textbf{Errore Assoluto Medio (MAE)}: Misura la distanza media tra le previsioni del modello e i valori reali. Evidenzia le discrepanze nelle previsioni. \cite{ceravolo2025} \cite{jabborov_taxonomy_2023}
+				\item \textbf{Coefficiente di Determinazione (\textit{R-Squared})}: Indica quanta parte della varianza nella variabile dipendente può essere spiegata dalle variabili indipendenti. \cite{handelman_peering_2019}
+			\end{enumerate}
+		
+		\item \textbf{Compiti di Generazione di Linguaggio Naturale (NLG)}
+			\begin{enumerate}
+				\item \textbf{BLEU (\textit{Bilingual Evaluation Understudy})}: È una metrica basata sulla precisione. Può essere una scelta poco adatta per i sistemi di dialogo dove sono possibili molte risposte corrette.  Applica una penalità di brevità per scoraggiare ipotesi eccessivamente corte.  \cite{sai_survey_2022}
+				\item \textbf{METEOR (\textit{Metric for Evaluation of Translation with Explicit ORdering})}: A differenza di BLEU, considera il richiamo (recall) e utilizza criteri di corrispondenza rilassati (ad esempio, corrispondenza tra parole con la stessa radice, sinonimi o parafrasi) \cite{sai_survey_2022}
+				\item \textbf{ROUGE (\textit{Recall-Oriented Understudy for Gisting Evaluation})}: Utilizzata per valutare compiti NLP che richiedono la valutazione di frammenti di testo basati su testi di riferimento. \cite{blagec_critical_2021} È una metrica comunemente utilizzata per la generazione automatica di riassunti. \cite{sai_survey_2022}
+			\end{enumerate}
+	\end{itemize}
+	
+	
+	
+	È importante sottolineare che un livello di adattabilità troppo alto da parte del sistema rischia di amplificare dei \textit{bias} presenti nei dati o portare a comportamenti indesiderati se vengono premiate decisioni basate su percorsi incerti o errati. \cite{iso_25059}
+	
+	\item \textbf{Affidabilità}: è fondamentale per mantenere la fiducia da parte degli utenti e garantire prestazioni coerenti del sistema. Comprende aspetti come la tolleranza ai guasti, la stabilità dei modelli di IA e il fatto che questi siano recuperabili o ripristinabili. Misurare l'affidabilità richiede che venga eseguito un \textit{testing} rigoroso, che le prestazioni del modello vengano monitorate accuratamente nel corso del tempo per individuare fluttuazioni significative e che vengano implementati meccanismi per gestire input imprevisti o casi limite. \cite{jabborov_taxonomy_2023} Questa qualità può essere misurata tramite metriche quali:  
+	\begin{enumerate}
+		\item \textbf{Mean Time Between Failures (MTBF)}: Misura il tempo medio trascorso tra un guasto e quello successivo. \cite{jabborov_taxonomy_2023}
+		\item \textbf{Mean Time To Recover (MTTR)}: misura quanto tempo impiega il software/sistema a recuperare da un guasto e riavviare l'operazione. \cite{jabborov_taxonomy_2023} \cite{iso_25023}
+		\item \textbf{Consumo di energia}: Misura la quantità di energia utilizzata dal sistema per eseguire i suoi compiti. \cite{jabborov_taxonomy_2023}
+		
+	\end{enumerate}
+	
+	\item \textbf{Efficienza delle performance e impatto ambientale}: misurano la reattività e l'efficienza computazionale di un software basato su IA e l'impatto che questo ha sull'ambiente. Può essere misurata utilizzando metriche come: 
+	
+	\begin{enumerate}
+		\item \textbf{Tempo di esecuzione}: Misura il tempo impiegato da un algoritmo o un sistema per completare un'operazione o un compito specifico. Serve a valutare la velocità e l'efficienza del sistema nel processare i dati. \cite{jabborov_taxonomy_2023}
+		\item \textbf{Latenza}: Misura il ritardo tra l'input fornito al sistema e l'output prodotto. È un indicatore chiave della reattività del sistema, fondamentale in applicazioni in tempo reale. \cite{jabborov_taxonomy_2023}
+		\item \textbf{Throughput}: Misura la quantità di lavoro che un sistema può gestire in una data unità di tempo. Indica la capacità del sistema di elaborare un volume elevato di dati o richieste. \cite{jabborov_taxonomy_2023}
+		\item \textbf{Utilizzo delle risorse}: Misura l'efficienza nell'uso di risorse computazionali come CPU, memoria, storage e rete. \cite{jabborov_taxonomy_2023}
+		\item \textbf{Carbon footprint}: Misura le emissioni totali di gas serra associate all'utilizzo e al ciclo di vita del sistema AI. \cite{jabborov_taxonomy_2023}
+		
+	\end{enumerate}
+	 
+	 Il miglioramento di questa qualità richiede l'ottimizzazione dell'architettura sottostante il modello, l'impiego di algoritmi efficaci e l'implementazione di tecniche di calcolo parallelo o distribuito. Risulta inoltre fondamentale utilizzare hardware efficiente dal punto di vista del consumo di energia e la gestione corretta dei rifiuti elettronici generati. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Manutenibilità e scalabilità}: si tratta della facilità con cui un software basato su IA può essere modificato, aggiornato o esteso per adattarsi a nuove esigenze o a nuovi ambienti. La manutenibilità comprende aspetti come la modularità, la semplicità del modello e del codice e quanto alcune parti di questo possano essere riutilizzabili. Tale qualità può essere misurata usando metriche che stabiliscono la qualità del codice come: 
+	
+	\begin{enumerate}
+		\item \textbf{Accoppiamento dei componenti}: Misura quanto sono indipendenti i componenti e quanti di questi non sono influenzati da cambiamenti in altri in un sistema o programma informatico. \cite{iso_25023}
+		\item \textbf{Complessità ciclomatica}: Misura quanti moduli software hanno una complessità ciclomatica accettabile rispetto a una soglia specificata. \cite{iso_25023}
+		\item \textbf{Qualità del codice}: Misura elementi come il numero di linee di codice, la duplicazione di questo e il livello di copertura dei test.
+	\end{enumerate}
+	 
+	  Per garantire una corretta manutenibilità è necessario che venga eseguito un design accurato e ben documentato e che vi sia una stretta aderenza a \textit{best practices} utilizzate nella scrittura di codice. 
+	  
+	   La scalabilità misura la capacità del sistema di gestire efficacemente quantità di dati sempre più grandi e può essere valutata tramite metriche come il tasso di crescita dell'utilizzo di risorse computazionali e l'abilità del sistema nel mantenere le performance costanti sotto carichi di lavoro importanti. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Sicurezza (\textit{Security})}: è una caratteristica fondamentale per i modelli di Intelligenza Artificiale in quanto questi spesso hanno accesso a dati sensibili e potrebbero essere soggetti ad attacchi esterni e ad accessi non autorizzati. La misura della sicurezza può avvenire tramite l'utilizzo di metriche come:
+	\begin{itemize}
+		\item \textbf{Metriche di Riservatezza}:Misurano il grado in cui un sistema, prodotto o componente garantisce che i dati siano accessibili solo a coloro che sono autorizzati.
+		\begin{enumerate}
+			\item \textbf{Controllabilità degli accessi}:  misura quale proporzione di elementi di dati riservati è protetta da accessi non autorizzati. \cite{iso_25023}
+			\item \textbf{Correttezza della cifratura dei dati}: misura quanto correttamente è implementata la cifratura degli elementi di dati come specificato nei requisiti. \cite{iso_25023}
+		\end{enumerate}
+		
+		\item \textbf{Metriche di Integrità}: Misurano il grado in cui un sistema, prodotto o componente impedisce l'accesso o la modifica non autorizzata di programmi o dati informatici.
+		\begin{enumerate}
+			\item \textbf{Integrità dei dati}: quantifica la misura in cui viene impedita la corruzione o la modifica dei dati da accessi non autorizzati. \cite{iso_25023}
+		\end{enumerate}
+		
+		\item \textbf{Metriche di Autenticità}: Misurano il grado in cui l'identità di un soggetto o di una risorsa può essere dimostrata essere quella dichiarata
+		\begin{enumerate}
+			\item \textbf{Sufficienza del meccanismo di autenticazione}: misura quanto bene il sistema autentica l'identità di un soggetto. \cite{iso_25023}
+		\end{enumerate}
+		
+	\end{itemize}
+		 
+	 Per assicurare lo sviluppo si sistemi sicuri è necessario garantire una comunicazione efficace tra i componenti la robustezza dei modelli contro attacchi avversari. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Robustezza}: la robustezza di un modello si riferisce alla sua capacità di gestire variazioni, valori anomali e rumore nei dati di input. Un modello robusto deve quindi essere in grado di mantenere un livello di accuratezza e di affidabilità adeguato anche in situazioni impreviste. Si tratta di una caratteristica fondamentale in quanto un modello non robusto potrebbe produrre risultati inaffidabili o fuorvianti causando potenziali danni o conseguenze negative. \cite{li_testing_2023} \cite{iso_25059} La robustezza può essere misurata tramite diverse tecniche e metriche come:
+	
+	\begin{enumerate}
+		\item \textbf{Robustezza del modello rispetto al rumore}: Analizza come le perturbazioni casuali nei dati di input influenzano le predizioni del modello. \cite{ceravolo2025}
+		\item \textbf{Stabilità del modello}: Valuta la coerenza delle previsioni del modello su campioni di dati simili. \cite{ceravolo2025}
+		\item \textbf{Analisi di sensitività}: Può essere utilizzata per valutare come le variazioni nei parametri del modello o nei dati di input influenzano le prestazioni complessive del modello. \cite{ceravolo2025}
+	\end{enumerate}
+	
+	
+	\item \textbf{Protezione (\textit{Safety})}: riguarda la capacità di un sistema di operare senza causare danni o conseguenze negative per gli utenti, i soggetti dei dati o l'ambiente circostante. Per misurarla è possibile monitorare aspetti come: 
+	
+	\begin{enumerate}
+		\item \textbf{Numero di incidenti} che provocano danni e la loro gravità.
+		\item \textbf{Mitigazioni} messe in atto per limitare questi danni.
+		\item \textbf{Capacità di avviso di pericolo}, ovvero la capacità di fornire avvisi su rischi importanti, in modo tale che si possa reagire in tempo sufficiente per mantenere operazioni sicure. \cite{iso_25010}
+		\item \textbf{Integrazione sicura}, ovvero la capacità di un prodotto di mantenere la sicurezza durante e dopo l'integrazione con altri componenti. \cite{iso_25010}
+	\end{enumerate}
+	 
+	 Garantire la \textit{safety} di un sistema richiede una documentazione precisa, un \textit{testing} rigoroso e l'adesione a \textit{best practices} e linee guida etiche ben precise. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Portabilità}: misura la facilità con cui un software basato su IA può essere trasferito da un ambiente ad un altro che differisce per l'hardware utilizzato, il sistema operativo o le piattaforme hardware utilizzate. 
+	
+	Questa caratteristica può essere valutata tenendo traccia di: 
+	\begin{enumerate}
+		\item \textbf{Metriche di Adattabilità}: Misurano il grado in cui un prodotto o sistema può essere efficacemente ed efficientemente adattato a hardware, software o altri ambienti operativi o di utilizzo diversi o in evoluzione. \cite{iso_25023}
+		\item \textbf{Metriche di Installabilità}: Misurano il grado in cui un prodotto o sistema può essere installato o disinstallato efficacemente ed efficientemente in un ambiente specificato. \cite{iso_25023}
+		\item \textbf{Metriche di Sostituibilità}: Misurano il grado in cui un prodotto specificato può sostituirne un altro per lo stesso scopo nello stesso ambiente. \cite{iso_25023}
+	\end{enumerate}
+	
+	Per assicurare la portabilità di un sistema basato su IA è necessario sviluppare codice e modelli indipendenti dalla piattaforma utilizzando \textit{open standards}, librerie \textit{cross-platform} e fornendo chiare linee guida sulla distribuzione e sull'integrazione del sistema in vari ambienti. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Usabilità}: consiste nella facilità con cui gli utenti possono utilizzare, comprendere e apprendere un sistema basato su IA. Si focalizza su aspetti come l'interfaccia utente, la spiegabilità del sistema e sul fornire feedback adeguati. È possibile misurare tale qualità utilizzando metriche soggettive ottenute tramite il \textit{testing} da parte di utenti, oppure valutando aspetti come: 
+	
+	
+	\begin{enumerate}
+		\item \textbf{Riconoscibilità dell'appropriatezza}:  consiste nel grado in cui gli utenti possono riconoscere se un prodotto o sistema è appropriato per le loro esigenze specifiche quando si basa solo sul contesto d'uso descritto o sul sistema stesso. \cite{iso_25023}
+		\item \textbf{Apprendibilità}: è il grado in cui l'utente può imparare a usare il prodotto o il sistema. \cite{iso_25023}
+		\item \textbf{Operabilità}: cioè il grado in cui un prodotto o sistema dispone di caratteristiche e proprietà che consentono all'utente di gestirlo e controllarlo efficacemente. \cite{iso_25023}
+		\item \textbf{Protezione dagli errori}: misura il grado in cui si proteggono gli utenti dal commettere errori. \cite{iso_25023}
+		\item \textbf{Estetica dell'interfaccia utente}: misura quanto l'interfaccia utente è gradevole e piacevole da utilizzare. \cite{iso_25023}
+		\item \textbf{Accessibilità}: consiste nel grado in cui un prodotto o sistema può essere utilizzato da persone con la più ampia gamma di caratteristiche e capacità per raggiungere un obiettivo specificato in un determinato contesto d'uso. \cite{iso_25023}
+	\end{enumerate}
+		
+	Per garantire l'usabilità è fondamentale adottare approcci di design \textit{user-centrici}, incorporare principi di \textit{Explainable AI} e condurre sessioni di \textit{user-testing} con feedback per rifinire il sistema in modo iterativo. \cite{jabborov_taxonomy_2023}
+	
+	Una sua sotto-caratteristica degna di nota è la \textbf{Controllabilità dell'utente}, che definisce il grado in cui questo può intervenire in modo appropriato e tempestivo nel funzionamento del sistema, e ciò risulta cruciale quando quest'ultimo presenta comportamenti inattesi che non possono essere evitati, portando a conseguenze negative. \cite{iso_25059}
+	
+	\item \textbf{Compatibilità}: è l'abilità di un software di interagire efficacemente con altri sistemi, componenti o formati di dati. Include aspetti come l'interoperabilità, lo scambio di informazioni e il design delle API. La qualità in oggetto può essere misurata con:
+	
+	\begin{enumerate}
+		\item \textbf{Metriche di Coesistenza}: misurano il grado in cui un prodotto può eseguire le sue funzioni richieste in modo efficiente mentre condivide un ambiente e risorse comuni con altri prodotti, senza alcun impatto negativo su di questi. \cite{iso_25023}
+		\item \textbf{Metriche di Interoperabilità}: misurano il grado in cui due o più sistemi, prodotti o componenti possono scambiare informazioni e utilizzare con successo le informazioni che sono state scambiate. Includono per esempio la scambiabilità dei formati di dati. \cite{iso_25023}
+	\end{enumerate}
+	 
+	 Per assicurare un grado di compatibilità ottimale è necessario aderire a standard aperti e fornire interfacce ben definite, fornendo supporto per vari formati di dati e protocolli di comunicazione. È inoltre importante aderire a \textit{best practices} per lo sviluppo delle API e rendere possibile l'integrazione con framework comuni. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Trasparenza e spiegabilità}: sono due caratteristiche la cui importanza sta diventando sempre più evidente e che si riferiscono alla capacità da parte di un sistema di rendere comprensibile il funzionamento che sta alla base del suo processo decisionale. 
+	
+	In particolare, la trasparenza consiste nel grado in cui le informazioni sul sistema, tra cui i dati di addestramento, gli algoritmi, l'architettura e il processo decisionale, siano accessibili e comprensibili da parte di utenti, sviluppatori e altre parti interessate. \cite{siebert_towards_2020}
+	
+	La spiegabilità invece si concentra sulla capacità del sistema di fornire giustificazioni precise per le sue decisioni o azioni, rendendole comprensibili agli utenti. \cite{batarseh_survey_2021} \cite{kadir_evaluation_2023}
+	
+	È possibile valutare le due dimensioni in esame sia tramite metodi più classici, come l'analisi della documentazione dei modelli, l'osservazione dell'accessibilità dei dati e la valutazione umana, sia tramite nuove metriche nate da recenti studi sull'\textit{Explainable AI} come \textit{Infidelity} o \textit{Sensivity-N}. \cite{kadir_evaluation_2023}
+	
+	La trasparenza e la spiegabilità aiutano gli utenti a scegliere il sistema più adatto alle loro esigenze, a comprenderne i limiti e le applicazioni possibili. Facilitano inoltre l'indagine di malfunzionamenti e contribuiscono a costruire fiducia. \cite{iso_25059}
+	
+	La mancanza di queste caratteristiche d'altro canto rende difficile comprendere come un algoritmo arrivi ad una determinata decisione. Questo fatto, unito alla grande complessità dei sistemi di IA, tipica soprattutto di quelli basati su reti neurali profonde, li rende simili a vere e proprie "scatole nere", limitando la possibilità di individuare e correggere eventuali errori o distorsioni e rendendo difficile il processo di attribuzione di questi. Ciò risulta pericoloso in settori in cui l'applicazione di sistemi di IA può avere un impatto profondo sulla vita delle persone, come la giustizia penale, la sanità e le risorse umane. \cite{ceravolo2025}
+	
+	\item \textbf{Equità (\textit{Fairness}) o non discriminazione}: si riferisce all'assenza di pregiudizi o discriminazioni nei sistemi di IA. Un sistema equo dovrebbe trattare tutti gli individui in modo imparziale, indipendentemente da caratteristiche come genere, razza, età, religione o altro. Siccome i modelli imparano dai dati sui quali vengono addestrati, è importante assicurarsi che questi non contengano pregiudizi (o \textit{bias}) dovuti per esempio a sovra-rappresentazioni intenzionali o accidentali di alcune parti dello spazio dei dati di ingresso. Questo potrebbe portare il modello a prendere appunto decisioni discriminatorie nei confronti di alcuni gruppi in base alle caratteristiche sopra elencate. \cite{ceravolo2025}
+	
+	È possibile misurare l'equità di un sistema valutando aspetti come: 
+	\begin{enumerate}
+		\item \textbf{Disparità di trattamento}: se un modello discrimina trattando in modo diverso gruppi differenti per quanto riguarda gli errori di classificazione. \cite{ceravolo2025}
+		\item \textbf{Pari opportunità}: garantisce che il modello identifichi correttamente i casi positivi nella stessa proporzione tra diversi gruppi, un aspetto cruciale quando non si vuole penalizzare specifici gruppi nell'identificazione dei casi di interesse (ad esempio, diagnosi mediche, ammissione a programmi). \cite{ceravolo2025}
+	\end{enumerate}
+	
+	\item \textbf{Responsabilità e accountability}: sono due concetti fondamentali che riguardano l'attribuzione delle conseguenze delle azioni o decisioni prese da un software basato su Intelligenza Artificiale. Data la crescente autonomia che stanno assumendo i sistemi basati su IA, risulta fondamentale definire un quadro giuridico chiaro che stabilisca a chi attribuire la responsabilità in caso di danni causati dall'IA. È inoltre importante valutare l'introduzione di forme di assicurazione per coprire i rischi associati all'utilizzo dei sistemi di Intelligenza Artificiale e lo sviluppo di standard di sicurezza rigorosi che garantiscano che questi sistemi funzionino in modo affidabile e sicuro. \cite{ceravolo2025}	
+	
+	
+	
+	
+	
+	\end{itemize}

@@ -1,0 +1,127 @@
+\section{Tassonomie}
+
+\begin{frame}{Come Classificare i Metodi di Valutazione?}
+	\begin{itemize}
+		\item Le tassonomie sono strumenti essenziali per organizzare la complessità.
+		\item \textbf{Due tipologie principali analizzate:}
+		\begin{enumerate}
+			\item \textbf{Tassonomie per Dominio Applicativo:} Metriche specifiche per contesti come NLP, Computer Vision, Robotica.
+			\item \textbf{Tassonomie per Categoria di Qualità:} Raggruppano le metriche in base a dimensioni di valutazione (es. performance, sicurezza, etica).
+		\end{enumerate}
+		\begin{center}
+			\textit{Questo approccio permette una valutazione mirata e multidimensionale.}
+		\end{center}
+	\end{itemize}
+\end{frame}
+
+\begingroup 
+\setbeamertemplate{frametitle}{} % Dice a Beamer di non mostrare il titolo del frame
+\begin{frame}[fragile]
+	\vspace*{-2cm}
+	\begin{figure}
+		\centering
+		\scalebox{0.45}{%
+			\begin{tikzpicture}[
+				node distance=0.8cm and 0.5cm,
+				% Stili dei nodi
+				root/.style={rectangle, rounded corners, draw=maincolor, fill=statalegrey, text width=6cm, align=center, very thick, font=\bfseries},
+				branch/.style={ellipse, draw=maincolor, fill=statalegrey, text width=5cm, align=center, thick},
+				leaf_domain/.style={rectangle, draw=gray, fill=white, text width=4cm, align=center, font=\small},
+				sub_branch_quality/.style={rectangle, rounded corners, draw=maincolor, fill=statalegrey!60, text width=4.5cm, align=center, font=\small\bfseries},
+				leaf_quality/.style={rectangle, draw=gray, fill=white, text width=4.2cm, align=center, font=\scriptsize},
+				% Stile delle frecce
+				arrow/.style={->, thick, maincolor}
+				]
+				
+				% Nodo principale
+				\node[root] (root) {Approcci Tassonomici alla Valutazione dell'IA};
+				
+				% --- Branca Sinistra: DOMINIO APPLICATIVO ---
+				\node[branch, below left=1.5cm and 0.5cm of root] (domain) {Per Dominio Applicativo};
+				
+				% Nodi per Dominio Applicativo
+				\node[leaf_domain, below left=0.5cm and -1.5cm of domain] (rag) {Ragionamento};
+				\node[leaf_domain, below=of rag] (plan) {Pianificazione};
+				\node[leaf_domain, below=of plan] (app) {Apprendimento};
+				\node[leaf_domain, below=of app] (com) {Comunicazione};
+				
+				\node[leaf_domain, below right=0.5cm and -1.5cm of domain] (perc) {Percezione};
+				\node[leaf_domain, below=of perc] (integ) {Integrazione e Interazione};
+				\node[leaf_domain, below=of integ] (serv) {Servizi};
+				\node[leaf_domain, below=of serv] (etica_fil) {Etica e Filosofia};
+				
+				% --- Branca Destra: CATEGORIA DI QUALITÀ (Layout Orizzontale) ---
+				\node[branch, below right=1.5cm and 0.5cm of root] (quality) {Per Dimensione di Qualità};
+				
+				% Gruppo 1: Performance e Sviluppo
+				\node[sub_branch_quality, below=of quality, yshift=-0.5cm, xshift=2.5cm] (group1) {Performance e Sviluppo};
+				\node[leaf_quality, right=of group1, xshift=1cm] (q1a) {Idoneità Funzionale};
+				\node[leaf_quality, below=of q1a] (q1b) {Efficienza e Impatto Ambientale};
+				\node[leaf_quality, below=of q1b] (q1c) {Manutenibilità e Scalabilità};
+				
+				% Gruppo 2: Affidabilità e Sicurezza
+				\node[sub_branch_quality, below=of group1, yshift=-3cm] (group2) {Affidabilità e Sicurezza};
+				\node[leaf_quality, right=of group2, xshift=1cm] (q2a) {Affidabilità};
+				\node[leaf_quality, below=of q2a] (q2b) {Robustezza};
+				\node[leaf_quality, below left=0.2cm and -1.2cm of q2b] (q2c) {Sicurezza (Security) e Protezione (Safety)};
+				\node[leaf_quality, below right=0.2cm and -1.2cm of q2b] (q2d) {Portabilità e Compatibilità};
+				
+				% Gruppo 3: Dimensioni Etiche e Umane
+				\node[sub_branch_quality, below=of group2, yshift=-3.5cm] (group3) {Dimensioni Etiche e Umane};
+				\node[leaf_quality, right=of group3, xshift=1cm] (q3a) {Usabilità};
+				\node[leaf_quality, below=of q3a] (q3b) {Trasparenza e Spiegabilità};
+				\node[leaf_quality, below left=0.2cm and -0.7cm of q3b] (q3c) {Equità (Fairness)};
+				\node[leaf_quality, below right=0.2cm and -0.7cm of q3b] (q3d) {Responsabilità e Accountability};
+				
+				
+				\begin{scope}[on background layer]
+					% Radice -> Branche
+					\draw[arrow] (root) |- (domain);
+					\draw[arrow] (root) |- (quality);
+					
+					% Branca Dominio -> Foglie
+					\draw[arrow, dashed] (domain) -- (rag); \draw[arrow, dashed] (domain) -- (plan); \draw[arrow, dashed] (domain) -- (app); \draw[arrow, dashed] (domain) -- (com);
+					\draw[arrow, dashed] (domain) -- (perc); \draw[arrow, dashed] (domain) -- (integ); \draw[arrow, dashed] (domain) -- (serv); \draw[arrow, dashed] (domain) -- (etica_fil);
+					
+					% Branca Qualità -> Gruppi
+					\draw[arrow, dashed] (quality) -- (group1);
+					\draw[arrow, dashed] (quality) -- (group2);
+					\draw[arrow, dashed] (quality) -- (group3);
+					
+					% Gruppi -> Foglie
+					\draw[arrow, dotted] (group1) -- (q1a); \draw[arrow, dotted] (group1) -- (q1b); \draw[arrow, dotted] (group1) -- (q1c);
+					\draw[arrow, dotted] (group2) -- (q2a); \draw[arrow, dotted] (group2) -- (q2b); \draw[arrow, dotted] (group2) -- (q2c); \draw[arrow, dotted] (group2) -- (q2d);
+					\draw[arrow, dotted] (group3) -- (q3a); \draw[arrow, dotted] (group3) -- (q3b); \draw[arrow, dotted] (group3) -- (q3c); \draw[arrow, dotted] (group3) -- (q3d);
+				\end{scope}
+				
+			\end{tikzpicture}
+		}
+	\end{figure}
+\end{frame}
+\endgroup
+
+
+
+% ==================================================================
+% SLIDE 1: TABELLA PER TASSONOMIA PER DOMINIO APPLICATIVO
+% Inserire questo codice nel file sections/05-tassonomie.tex
+% ==================================================================
+\begin{frame}{Tassonomia per Dominio Applicativo in Dettaglio}
+	\small % Usiamo un font leggermente più piccolo per la tabella
+	\renewcommand{\arraystretch}{1.3} % Aumenta lo spazio tra le righe
+	\rowcolors{2}{statalegrey}{white} % Colori alternati per le righe
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		\textbf{Dominio Principale} & \textbf{Sotto-domini / Aree di Studio} \\
+		\midrule
+		1. Ragionamento & Rappresentazione della conoscenza, Ragionamento automatico \\
+		2. Pianificazione & Pianificazione e programmazione, Ricerca, Ottimizzazione \\
+		3. Apprendimento & Apprendimento automatico (Machine Learning) \\
+		4. Comunicazione & Elaborazione del linguaggio naturale (NLP) \\
+		5. Percezione & Visione artificiale, Elaborazione audio \\
+		6. Integrazione & Sistemi multi-agente, Robotica e automazione \\
+		7. Servizi & Piattaforme cloud, Servizi on-demand \\
+		8. Etica e Filosofia & Etica dell'IA, Filosofia dell'IA \\
+		\bottomrule
+	\end{tabularx}
+\end{frame}

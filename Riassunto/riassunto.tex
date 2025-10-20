@@ -1,0 +1,90 @@
+\documentclass[12pt, a4paper]{article}
+
+% PACHETTI ESSENZIALI
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+% IMPOSTAZIONI PAGINA
+\usepackage{geometry}
+\geometry{a4paper, top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% FONT E SPAZIATURA
+\linespread{1.3}   % Interlinea per una migliore leggibilità
+
+% PER EVENTUALI LINK (opzionale)
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	urlcolor=blue,
+}
+
+% --- INIZIO DEFINIZIONE FRONTESPIZIO ---
+\title{
+	% Inserisci qui il titolo del tuo elaborato
+	Una Guida Tassonomica ai Metodi di Valutazione dell'IA
+}
+
+\author{
+	% Dati dello studente
+	Leonardo Solari\\
+	\normalsize{Laureando, matr. 941895}
+	\and
+	% Dati dei docenti
+	\normalsize{
+		\begin{tabular}{l}
+			\textbf{Relatore:}\\
+			Prof. Samira Maghool \\
+			\\ % Spazio extra
+			\textbf{Correlatore:}\\
+			Prof. Paolo Ceravolo
+		\end{tabular}
+	}
+}
+
+% Inserisci l'anno accademico corretto
+\date{ANNO ACCADEMICO 2024-2025}
+% --- FINE DEFINIZIONE FRONTESPIZIO ---
+
+
+\begin{document}
+	
+	\maketitle
+	%\thispagestyle{empty} % Rimuove il numero di pagina dal frontespizio
+	
+	% --- SOMMARIO / ABSTRACT ---
+	\begin{abstract}
+		\noindent % Rimuove l'indentazione del primo paragrafo
+		% Scrivi qui un breve paragrafo (4-6 righe) che riassume l'intero lavoro: il problema, l'obiettivo della tesi, l'approccio utilizzato e il contributo principale.
+		La crescente complessità e diffusione dei sistemi basati su Intelligenza Artificiale (IA) richiede che vengano studiati e adottati approcci di valutazione sempre più sofisticati, capaci di andare oltre le metriche tradizionalmente utilizzate nell'ambito dell'ingegneria del software. Questo elaborato si propone come una guida tassonomica ai vari metodi di valutazione dell'IA, con l'obiettivo di analizzare e organizzare in un quadro ben strutturato la letteratura esistente sull'argomento. Il lavoro esamina l'evoluzione storica dell'IA e delle metriche utilizzate per valutarla, analizza gli standard internazionali sviluppati per lo scopo, confronta i paradigmi di valutazione \textit{task-oriented} e \textit{ability-oriented} e offre un'analisi critica delle attuali pratiche di \textit{benchmarking}.
+	\end{abstract}
+	
+	\vspace{2em} % Aggiunge un po' di spazio dopo il sommario
+	
+	% --- CORPO DEL RIASSUNTO ---
+	
+	\section{Introduzione}
+	L'Intelligenza Artificiale sta profondamente trasformando a livello globale il panorama tecnologico e sociale, e la sua sempre maggiore adozione solleva interrogativi cruciali su affidabilità, sicurezza e impatto etico. I metodi di valutazione tradizionali si rivelano spesso non in grado di cogliere le peculiarità dei sistemi basati su IA, come il comportamento adattivo e l'incertezza dei risultati. L'obiettivo di questa tesi è quello di analizzare la letteratura scientifica per ottenere una panoramica sullo stato attuale della valutazione dell'IA, osservandone l'evoluzione nel tempo, identificando le dimensioni di qualità più rilevanti e mettendo in luce le criticità ancora aperte. 
+	
+	\section{Metodologia e Struttura della Tesi}
+	Inizialmente viene tracciata una \textbf{prospettiva storica} (Cap. 2), nella quale viene mostrata l'evoluzione della pratica di valutazione dell'IA, dal Test di Turing fino alle più moderne preoccupazioni riguardanti etica e spiegabilità.
+	
+	Successivamente si analizzano gli \textbf{standard di qualità} (Cap. 3) utilizzati. È stato considerato inizialmente il ben consolidato ISO/IEC 25010, del quale sono state messe in risalto le limitazioni, per poi introdurre il più recente ISO/IEC 25059, un'estensione specifica per IA del precedente, che include nuove caratteristiche come robustezza, trasparenza e mitigazione del rischio etico.
+	
+	Vengono poi esaminati due \textbf{approcci fondamentali} alla valutazione (Cap. 4), quello \textit{task-oriented}, focalizzato su compiti specifici e benchmark, e quello \textit{ability-oriented}, che mira a misurare capacità cognitive più generali. 
+	
+	Viene quindi effettuata un'attenta analisi delle \textbf {tassonomie} proposte in letteratura, individuando inizialmente delle metodologie utilizzate per organizzare e classificare le metriche (Cap. 5) in base a domini applicativi e dimensioni di qualità, e successivamente fornendo un glossario dettagliato (Cap. 6) dei concetti chiave affrontati.
+	
+	\section{Risultati e Contributi Principali}
+	Il contributo principale del lavoro svolto è il tentativo di dare un'organizzazione rigorosa a un campo di ricerca attualmente molto frammentato, con l'obiettivo di fornire una visione d'insieme chiara e strutturata. Tra i risultati più significativi emergono: 
+	
+	\begin{itemize}
+		\item \textbf{L'evidenza di un paradigma in evoluzione}: la valutazione dell'IA si sta spostando da un focus su aspetti prevalentemente tecnici e prestazionali a un approccio più olistico, che integra dimensioni etiche e sociali come \textit{fairness}, spiegabilità e trasparenza.
+		\item \textbf{Un'analisi critica dei benchmark} (Cap. 7): viene mostrato come le attuali pratiche di \textit{benchmarking}, pur essendo uno strumento fondamentale, presentino significative criticità. Tra queste troviamo la contaminazione dei dati, la scarsa diversità dei compiti, l'influenza commerciale e la tendenza a promuovere l'ottimizzazione su gruppi molto ristretti di metriche, ostacolando una valutazione completa e affidabile delle reali capacità dei modelli.
+	\end{itemize}
+	
+	\section{Conclusioni e Sviluppi Futuri}
+	In conclusione, il campo della valutazione dell'Intelligenza Artificiale ha compiuto notevoli progressi, ma è evidente che vi siano ancora sfide significative da affrontare. La ricerca è infatti spesso sbilanciata verso le metriche più strettamente legate alla performance, a discapito di aspetti altrettanto importanti, soprattutto se inseriti nel panorama economico e sociale odierno, come la sicurezza e l'etica. Il futuro della ricerca dovrà concentrarsi sulla creazione di framework di valutazione più flessibili e sullo sviluppo di tecnologie di \textit{testing} innovative, capaci di superare le limitazioni riscontrate negli attuali benchmark, adatti a misurare il comportamento dei sistemi basati su IA in contesti dinamici. La costruzione di un'IA affidabile e degna di fiducia dipende fortemente dalla capacità di valutarla in modo completo e multidimensionale.
+	
+\end{document}

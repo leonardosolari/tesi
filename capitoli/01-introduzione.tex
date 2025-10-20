@@ -1,0 +1,33 @@
+\chapter{Introduzione}
+\label{cap:introduzione}
+
+L'Intelligenza Artificiale (IA) sta trasformando radicalmente il panorama tecnologico, imponendosi come una risorsa fondamentale per lo sviluppo di sistemi intelligenti in moltissimi ambiti, come per esempio la sanità o l'automazione industriale. Questa adozione sempre più pervasiva ha delle implicazioni significative. Se infatti da un lato l'IA permette di aumentare esponenzialmente l'efficienza e la qualità della vita in determinati contesti, dall'altro solleva importanti interrogativi riguardanti l'affidabilità, la sicurezza e l'impatto etico e sociale di decisioni prese in modo automatizzato. La valutazione della qualità di tali sistemi diventa quindi, ora più che mai, una necessità imprescindibile per costruire la fiducia degli utenti e della società. 
+
+La crescente complessità dei sistemi basati su Intelligenza Artificiale rende indispensabile lo studio di metodi di valutazione più specifici rispetto a quelli tradizionalmente impiegati nell'ingegneria del software. \cite{batarseh_survey_2021} \cite{kharlamova_state---art_2022} \cite{siebert_towards_2020}
+
+Per rispondere alle nuove esigenze, recentemente sono state proposte alcune tassonomie di metodi di valutazione, ciascuna delle quali avente l'obiettivo di organizzare e classificare le metriche utili ad analizzare le caratteristiche principali dei sistemi d'Intelligenza Artificiale. Queste tassonomie fungono da strumenti concettuali che aiutano a orientarsi e a muoversi più agevolmente in un campo di ricerca che risulta ancora molto frammentato e in rapida evoluzione. Esse permettono inoltre di identificare all'interno del vasto mondo dell'Intelligenza Artificiale le aree in cui le metodologie di valutazione sono più mature e quelle dove invece è opportuno un ulteriore sviluppo. 
+
+Tra le dimensioni più spesso considerate è possibile trovare aspetti legati alla performance, come l'accuratezza, la robustezza e la sicurezza, e aspetti legati alla sfera etica e sociale, come l'equità (o \textit{fairness}), la trasparenza e la spiegabilità. \cite{hernandez-orallo_evaluation_2017} \cite{li_testing_2023} \cite{kharlamova_state---art_2022}
+
+In questo contesto, si è notato che protocolli ben consolidati come l'ISO/IEC 25010 richiedono significativi adattamenti per essere applicati a software basati su Intelligenza Artificiale. Infatti, mentre tali standard soddisfano tutte le esigenze che si trovano nella valutazione della qualità del software tradizionale, sono spesso sprovvisti di criteri specifici per affrontare problematiche più ristrettamente legate all'IA, come la presenza di \textit{bias} nei dati di addestramento dei modelli. \cite{siebert_towards_2020} \cite{kharlamova_state---art_2022}
+
+Ciò premesso, il presente lavoro si affigge lo scopo di analizzare la letteratura esistente su questo argomento e offrire una panoramica sullo stato attuale delle tassonomie di metriche di valutazione per l'IA e osservandone, ove possibile, l'evoluzione nel tempo e le eventuali criticità. Per raggiungere tale obiettivo, il lavoro è strutturato nel seguente modo: 
+
+
+\begin{itemize}
+	\item \textbf{Capitolo \ref{cap:storica}}: si ripercorre brevemente l'evoluzione storica dell'Intelligenza Artificiale e della sua valutazione, dalle prime concezioni legate al test di Turing fino al \textit{Machine Learning} e al \textit{Deep Learning}, per arrivare infine alle più recenti preoccupazioni riguardanti l'etica, la spiegabilità e l'impatto dei \textit{Large Language Model}.
+	
+	\item \textbf{Capitolo \ref{cap:standard}}: Vengono analizzati gli standard internazionali rilevanti, partendo dal ben consolidato ISO/IEC 25010 e dalle sue limitazioni nell'applicazione a software basato su IA, per poi presentare il più recente ISO/IEC 25059, che rappresenta un'applicazione specifica del precedente orientata all'Intelligenza Artificiale.
+	
+	\item \textbf{Capitolo \ref{cap:approcci}}: si esaminano due paradigmi chiave per la valutazione proposti in letteratura: l'approccio \textit{task-oriented} (focalizzato su compiti specifici) e l'approccio \textit{ability-oriented} (focalizzato sulle capacità generali), discutendone metodi, vantaggi e limiti.
+	
+	\item \textbf{Capitolo \ref{cap:tassonomie}}: vengono presentate e analizzate diverse tassonomie concrete emerse da un'analisi della letteratura scientifica disponibile sull'argomento, distinguendo tra quelle basate su domini applicativi e quelle basate sulla categorizzazione delle metriche secondo diverse viste o dimensioni.
+	
+	\item \textbf{Capitolo \ref{cap:dimensioni}}: vengono fornite definizioni dettagliate per le principali dimensioni di qualità identificate nei capitoli precedenti, creando una sorta di glossario dei concetti fondamentali per la valutazione della qualità dell'Intelligenza Artificiale. Per ciascuna delle dimensioni considerate, inoltre, vengono forniti alcuni esempi di metriche quantitative con le quali tali qualità vengono misurate.
+	
+	\item \textbf{Capitolo \ref{cap:benchmark}}: vengono affrontate le significative criticità che emergono nell'attuale valutazione dei sistemi di Intelligenza Artificiale, e in particolar modo dei \textit{Large Language Model}, attraverso i benchmark. Vengono analizzate le problematiche che limitano una valutazione accurata delle prestazioni, delle capacità e della sicurezza dei modelli nel mondo reale, evidenziando come le pratiche di \textit{benchmarking} possano talvolta ostacolare una comprensione completa e affidabile.
+	
+	\item \textbf{Capitolo \ref{cap:conclusioni}}: si riassumono i principali risultati del lavoro svolto, vengono discusse le sfide tuttora aperte nel campo della valutazione dell'Intelligenza Artificiale e si suggeriscono alcune possibili direzioni per la ricerca futura e l'implementazione pratica, sottolineando la necessità di approcci integrati e multidimensionali. 
+	  
+\end{itemize}
+

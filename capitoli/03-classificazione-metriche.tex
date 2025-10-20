@@ -1,0 +1,295 @@
+\chapter[Classificazione delle metriche]{Classificazione delle metriche di valutazione per IA}
+\label{cap:tassonomie}
+
+In diversi studi sono stati fatti dei tentativi di definire nuovi metodi e nuove tassonomie per identificare le metriche di valutazione più utili per valutare sistemi basati su IA e suddividerle in macro-categorie. Di seguito ne verranno illustrate alcune.
+
+\section{Lo standard ISO/IEC 25010 e la necessità di adattamento per i sistemi di IA}
+Lo standard ISO/IEC 25010, anche conosciuto come SQuaRE (\textit{Systems and software Quality Requirements and Evaluation}), rappresenta uno dei principali riferimenti per la valutazione della qualità del software tradizionale. Nella sua versione più aggiornata esso definisce nove misure di qualità del prodotto \cite{noauthor_isoiec_nodate}:
+\begin{enumerate}
+	\item \textbf{Idoneità funzionale} (\textit{Functional Suitability})
+	\item \textbf{Efficienza delle prestazioni} (\textit{Performance Efficiency})
+	\item \textbf{Compatibilità} (\textit{Compatibility})
+	\item \textbf{Capacità di interazione} (\textit{Interaction Capability})
+	\item \textbf{Affidabilità} (\textit{Reliability})
+	\item \textbf{Sicurezza} (\textit{Security})
+	\item \textbf{Manutenibilità} (\textit{Maintainability})
+	\item \textbf{Flessibilità} (\textit{Flexibility})
+	\item \textbf{Protezione} (\textit{Safety})
+\end{enumerate}
+
+Ogni misura è a sua volta suddivisa in sotto-categorie che servono a fornire una valutazione più dettagliata. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25010_product_quality.png}
+	\caption{Modello di qualità del prodotto per sistemi Software secondo ISO/IEC 25010. Immagine tratta da \protect\cite{iso_25010}}
+	\label{fig:sq_software_model}
+\end{figure}
+
+Questo modello, pur essendo ampiamente accettato e applicato nel settore del software tradizionale, presenta limitazioni significative quando si tenta di applicarlo direttamente a software basato su Intelligenza Artificiale. \cite{jabborov_taxonomy_2023} Le caratteristiche peculiari dei sistemi IA, come il comportamento adattivo, l'incertezza nei risultati e l'utilizzo di enormi quantità di dati, richiedono un adattamento dello standard ISO/IEC 25010 per tener conto di nuove dimensioni di valutazione. Alcuni criteri vanno dunque rivisti nella loro definizione, mentre altri vanno aggiunti.  \cite{siebert_towards_2020}
+
+\section{Lo standard ISO/IEC 25059 specifico per IA}
+Lo standard ISO/IEC 25059 nasce con l'intento di colmare le lacune citate nel paragrafo precedente riguardanti l'applicazione dello standard SQuaRE per la valutazione di sistemi basati su Intelligenza Artificiale. Questo nuovo standard si configura come un'estensione specifica per IA del modello appena citato e si pone lo scopo di fornire un nuovo insieme ben strutturato di caratteristiche e sotto-caratteristiche per specificare, misurare e valutare la qualità dei sistemi di IA. \cite{iso_25059}. 
+
+Lo standard adotta un approccio duale e individua due prospettive complementari dalle quali analizzare la qualità dei prodotti: la \textbf{Qualità del Prodotto} (\textit{Product Quality}) e la \textbf{Qualità in Uso} (\textit{Quality in Use}). Questa suddivisione permette di valutare sia le caratteristiche intrinseche e più tecniche del sistema di IA sia l'impatto che esso ha quando opera in un contesto specifico e interagisce con l'utente finale. \cite{iso_25059}
+
+\subsection{Modello di Qualità del Prodotto}
+
+Il modello di qualità del prodotto si basa sulla struttura già ben consolidata definita nello standard ISO/IEC 25010, mantenendone molte delle caratteristiche principali e modificandone o aggiungendone alcune, comprese le sotto-caratteristiche. Una modifica fondamentale riguarda la Correttezza Funzionale (\textit{Functional Correctness}). In questo nuovo standard viene riconosciuto che i sistemi di IA, soprattutto quelli basati su \textit{Machine Learning} e su metodi probabilistici, non possono per loro natura garantire la correttezza funzionale in ogni circostanza, ma operano con un certo margine di errore atteso. Si rende pertanto necessario l'utilizzo di metriche specifiche per valutare correttamente il grado di precisione e di incidenza degli errori. \cite{iso_25059}
+
+Vengono inoltre definite le seguenti nuove sotto-caratteristiche, la cui definizione dettagliata verrà fornita nell'apposito paragrafo del presente lavoro, insieme a quelle di altre dimensioni di valutazione rilevanti per i sistemi di IA disponibili in letteratura:
+
+\begin{itemize}
+	\item \textbf{Adattabilità funzionale} (\textit{Functional Adaptability})
+	\item \textbf{Controllabilità dell'UItente} (\textit{User Controllability})
+	\item \textbf{Trasparenza} (\textit{Transparency})
+	\item \textbf{Robustezza} (\textit{Robustness})
+	\item \textbf{Intervenibilità} (\textit{Intervenability})
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25059_product_quality.png}
+	\caption{Modello di qualità del prodotto per sistemi IA secondo ISO/IEC 25059:2023. Immagine tratta da \cite{iso_25059}}
+	\label{fig:sq_product_model_ai}
+\end{figure}
+
+\subsection{Modello di Qualità in Uso}
+
+Il secondo modello presentato nello standard ISO/IEC 25059 riguarda la Qualità in Uso, che valuta l'impatto del sistema quando questo viene utilizzato in specifici contesti operativi per raggiungere determinati obiettivi. Anche questo modello deriva in parte dalla struttura proposta nell'ISO/IEC 25010, arricchendola con le seguenti sotto-caratteristiche mirate per l'Intelligenza Artificiale \cite{iso_25059}:
+
+\begin{itemize}
+	\item \textbf{Mitigazione del Rischio Sociale ed Etico} (\textit{Societal and Ethical Risk Mitigation}): misura il grado in cui un sistema basato su IA riesce a mitigare i potenziali rischi per gli utenti e più in generale la società da un punto di vista etico. I temi chiave che ricadono in questa categoria sono: 
+	\begin{itemize}
+		\item Accountability (\textit{Responsabilità})
+		\item Fariness e non discriminazione
+		\item Trasparenza e Spiegabilità
+		\item Responsabilità professionale
+		\item Promozione dei valori umani
+		\item Privacy
+		\item Controllo umano della tecnologia
+		\item Sostenibilità ambientale e pratiche lavorative
+	\end{itemize}
+	
+	\item \textbf{Trasparenza} (\textit{Transparency})
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25059_quality_in_use.png}
+	\caption{Modello di qualità in uso per sistemi IA secondo ISO/IEC 25059:2023. Immagine tratta da \cite{iso_25059}}
+	\label{fig:sq_use_model_ai}
+\end{figure}
+
+
+\section{Valutazione \textit{task-oriented} e \textit{ability-oriented}}
+Nell'articolo "\textit{Evaluation in Artificial Intelligence: From Task-Oriented to Ability-Oriented Measurement}" \cite{hernandez-orallo_evaluation_2017} Hernández-Orallo propone una classificazione che suddivide i metodi di valutazione dei sistemi di IA in \textit{task-oriented} e \textit{ability-oriented}.
+
+\subsection{Approccio \textit{task-oriented}}
+L'approccio \textit{task-oriented} consiste nel valutare la qualità di un sistema in base alle sue performance nello svolgere compiti molto specifici per cui questo è stato progettato, come per esempio la navigazione robotica, il riconoscimento vocale, la traduzione ecc. Il risultato atteso è misurabile e direttamente comparabile con un benchmark, e consente quindi una valutazione standardizzata e oggettiva dei sistemi, e ne facilita il confronto reciproco. 
+
+L'autore identifica in particolare tre categorie nelle quali è possibile raggruppare i metodi di valutazione utilizzati in un approccio \textit{task-oriented}:
+\begin{enumerate}
+	\item \textbf{\textit{Human Discrimination}}: questo metodo prevede che la valutazione si basi sul giudizio di esseri umani che, tramite un'attenta osservazione e interazione col sistema in oggetto, ne confrontino le performance rispetto a quelle di sistemi simili o rispetto a quelle di altri esseri umani per lo stesso compito. È importante sottolineare che le valutazioni ottenute tramite questo metodo sono spesso molto soggettive e possono portare a risultati inconsistenti, motivo per cui è poco utilizzato.
+	\item \textbf{\textit{Problem Benchmarks}}: i sistemi sono valutati in base a come questi sono in grado di risolvere un set di problemi predefiniti. La principale criticità di questo approccio è che spesso le librerie di test sono pubbliche ed esiste la possibilità che vengano incluse nei dati di addestramento dei modelli, portando al cosiddetto \textit{evaluation overfitting}.
+	\item \textbf{\textit{Peer Confrontation}}: la valutazione viene effettuata tramite una serie di \textit{match} in cui i sistemi in esame vengono fatti competere l'uno con l'altro. Questo metodo è molto comune in ambiti come il gaming e i sistemi multi-agente e permette di ottenere informazioni precise sulle performance relative di un sistema rispetto agli altri con cui compete, anche se rende difficile osservarne a fondo le reali capacità. 
+\end{enumerate}
+
+\subsection{Valutazione \textit{ability-oriented}}
+Questo approccio si concentra sulla valutazione dei sistemi di IA in base alle loro capacità cognitive e pone enfasi sulle abilità e sulle competenze che consentono a questi di apprendere ed adattarsi a compiti nuovi e imprevisti. Il metodo \textit{ability-oriented} è stato proposto per affrontare i limiti della valutazione \textit{task-oriented} illustrati poc'anzi e mira a fornire una comprensione più completa delle capacità e del potenziale di generalizzazione di un sistema di Intelligenza Artificiale, dimostrandone varie abilità come il ragionamento, l'apprendimento e la risoluzione di problemi.
+
+La valutazione può avvenire tramite i seguenti procedimenti: 
+\begin{itemize}
+	\item \textbf{Adattamento dei test cognitivi}: questo metodo prevede l'utilizzo di test cognitivi consolidati nella valutazione dell'intelligenza umana e animale, adattandoli per misurare al meglio le capacità cognitive dei sistemi di IA. Essi forniscono un metodo strutturato per misurare varie abilità.
+	\item \textbf{Teoria dell'informazione algoritmica}: tale approccio si concentra sulla complessità e sull'efficienza degli algoritmi alla base dei sistemi valutati, valutandone la capacità di apprendimento e risoluzione dei problemi in un contesto più generalizzato. 
+	\item \textbf{Psicometria}: il metodo mira a integrare e standardizzare i concetti di diverse discipline, tra cui la psicometria, la cognizione comparata e la valutazione dell'IA, per creare test universali che possono essere applicati a qualsiasi sistema cognitivo. Offre una visione completa delle capacità cognitive e cerca di superare i limiti degli approcci antropocentrici, ma è ancora in una fase di sviluppo iniziale e ci sono molte questioni aperte su come definire e misurare le capacità cognitive in modo universale.
+\end{itemize}
+
+\subsection{Approcci a confronto e conclusioni}
+I due approcci presentati offrono prospettive complementari nella valutazione dell'Intelligenza Artificiale, ma ognuno di essi presenta vantaggi e limitazioni.
+
+La valutazione \textit{task-oriented} si concentra sulle prestazioni di un sistema in compiti specifici, fornendo un metodo strutturato e standardizzato per confrontare modelli su benchmark definiti. Tuttavia, questa metodologia soffre di una visione limitata e rischia di non riflettere a pieno le capacità del sistema, soprattutto in contesti non previsti. Inoltre l'accesso ai set di problemi utilizzati per la valutazione può portare ad una forma di \textit{evaluation overfitting}. Infine, la soggettività delle valutazioni umane introduce ulteriori incoerenze. 
+
+La valutazione \textit{ability-oriented} si propone di colmare queste lacune valutando le capacità generali del sistema, come l'adattabilità, la generalizzazione e il ragionamento astratto. Tuttavia, questo approccio è solamente in una fase iniziale, con standard e pratiche ancora in via di sviluppo: definire e misurare abilità cognitive è complesso e spesso soggetto a interpretazioni variabili. Inoltre, la valutazione delle capacità richiede risorse significative e metriche sofisticate, che aumentano la complessità del processo.
+
+\section{Tassonomie per domini applicativi}
+Le tassonomie per domini applicativi rappresentano un tentativo di classificare le metriche in base ai criteri e alle esigenze specifiche di determinati contesti operativi. A differenza di altri tipi di classificazioni, queste tassonomie sono progettate per affrontare le peculiarità e le sfide di applicazioni molto particolari. 
+
+Questo approccio nasce dalla necessità di superare i limiti delle metriche standardizzate, che spesso non riescono a catturare la complessità o le esigenze uniche di certi domini. Le tassonomie per domini applicativi, infatti, permettono una valutazione più mirata ed efficace, che tiene conto delle caratteristiche distintive di ogni ambito. Questo metodo, tuttavia, presenta una sfida: lo sviluppo di metriche che siano sia specifiche sia generalizzabili, evitando il rischio di sovra-specializzazione che potrebbe limitare il confronto tra sistemi operanti in diversi contesti. 
+
+Un esempio significativo che segue questo approccio è sicuramente la tassonomia proposta nel rapporto \textit{AI Watch. Defining Artificial Intelligence 2.0}\cite{ai_watch} della Commissione Europea e illustrata da Paolo Ceravolo in \textit{Fondamenti di Informatica per le Scienze Umanistiche}\cite{ceravolo2025}.
+Questa tassonomia ha lo scopo di offrire un quadro complessivo dell'IA, permettendo di creare collegamenti tra i suoi vari sotto-domini e rendendo più evidenti le relazioni tra le tecnologie in base alle funzioni che svolgono. Vengono quindi identificati 8 domini principali. Alcuni di questi si riferiscono ai più comuni obiettivi dei sistemi di IA mentre altri, in particolare quelli dal 6 all'8, non sono relativi a funzionalità specifiche offerte dall'IA, bensì descrivono alcune aree di studio trasversali a queste ultime. All'interno di ognuno dei domini descritti è inoltre possibile definire alcuni sotto-domini:
+
+\begin{enumerate}
+	\item \textbf{Ragionamento}: si occupa di come le macchine trasformano i dati in conoscenza e di come raggiungono conclusioni strutturate a partire da questi. Alcuni sotto-domini sono: 
+	\begin{itemize}
+		\item Rappresentazione della conoscenza
+		\item Ragionamento automatico
+		\item Ragionamento di buon senso
+	\end{itemize}
+	
+	\item \textbf{Pianificazione}: riguarda la progettazione e l'esecuzione di strategie per portare a termine compiti complessi. Viene utilizzata per esempio in robot autonomi e veicoli senza pilota. Tra i sotto-domini si trovano:
+	\begin{itemize}
+		\item Pianificazione e programmazione
+		\item Ricerca
+		\item Ottimizzazione
+	\end{itemize}
+	
+	\item \textbf{Apprendimento}: si riferisce alla capacità dei sistemi di adattarsi e migliorare in base all'esperienza e senza essere esplicitamente istruiti. Il sotto-dominio più diffuso è sicuramente l'apprendimento automatico o \textit{Machine Learning} (ML)
+	
+	\item \textbf{Comunicazione}: fa riferimento alla capacità delle macchine di capire e generare discorsi umani. Questa tecnologia è fondamentale per applicazioni come la traduzione automatica, la classificazione dei testi e la generazione automatica di contenuti. Il sotto-dominio principale è l'elaborazione di linguaggio naturale o \textit{Natural Language Processing} (NLP).
+	
+	\item \textbf{Percezione}: riguarda la capacità dei sistemi di acquisire conoscenza dell'ambiente in cui si trovano attraverso sensi virtuali come vista e udito. Tra i sotto-domini si trovano: 
+	\begin{itemize}
+		\item Visione artificiale
+		\item Elaborazione audio
+	\end{itemize}
+	
+	\item \textbf{Integrazione e Interazione}:integra la percezione, il ragionamento, l’azione e l’apprendimento.  Alcuni sotto-domini sono: 
+	\begin{itemize}
+		\item Sistemi multi-agente
+		\item Robotica e automazione
+		\item Veicoli connessi e autonomi
+	\end{itemize}
+	
+	\item \textbf{Servizi}: comprendono le piattaforme cloud, i framework di apprendimento automatico e gli assistenti virtuali che offrono strumenti avanzati di calcolo e intelligenza come servizi \textit{on-demand}, riducendo la complessità gestionale
+	
+	\item \textbf{Etica e Filosofia}: affronta le questioni filosofiche ed etiche legate ai sistemi basati su Intelligenza Artificiale. Viene posta particolare attenzione sulla garanzia che i le tecnologie sviluppate siano conformi a determinati principi etici e normative vigenti. I sotto-domini sono appunto: 
+	\begin{itemize}
+		\item Etica dell'IA
+		\item Filosofia dell'IA
+	\end{itemize}
+	
+\end{enumerate}
+
+
+
+
+
+
+
+\section{Tassonomie per categorizzazione}
+
+
+\subsection{Introduzione e rassegna della letteratura}
+Questo tipo di tassonomie rappresenta un approccio che mira a sviluppare classificazioni di metriche o framework che raggruppano criteri di qualità correlati tra loro per caratteristica o funzionalità. Questo metodo offre alcuni vantaggi significativi: in \textit{primis} raggruppare i criteri di qualità in categorie ben definite permette di avere una visione d'insieme molto precisa su quali siano tutti i fattori che influenzano la qualità complessiva di un sistema. 
+
+Tale operazione favorisce il processo di andare oltre alla valutazione meramente tecnica e di considerare nuove metriche di valutazione più in linea con esigenze odierne. \cite{kharlamova_state---art_2022} Inoltre l'utilizzo di una tassonomia di questo tipo può facilitare lo scambio di informazioni tra sviluppatori, ricercatori ed utenti finali. \cite{jabborov_taxonomy_2023}. Infine le classificazioni per categoria permettono di analizzare in modo metodico i fattori che influenzano maggiormente la qualità di un sistema ed evidenziano possibili correlazioni tra aspetti tecnici e non tecnici, quale può essere quella tra robustezza ed aspetti etici. \cite{siebert_towards_2020}
+
+Di seguito verranno illustrati alcuni esempi di tassonomie basate sulla categorizzazione di metriche trovati negli studi più recenti.
+
+Batarseh \textit{et al.} in \textit{A survey on artificial intelligence assurance}\cite{batarseh_survey_2021} definiscono la valutazione di un sistema di Intelligenza Artificiale in questi termini: 
+\begin{center}
+	\textbf{"Un processo che viene applicato in tutte le fasi del ciclo di vita dell'ingegneria dell'IA per garantire che qualsiasi sistema intelligente produca risultati validi, verificati, basati sui dati, affidabili e spiegabili a un profano, etici nel contesto del suo impiego, imparziali nell'apprendimento e corretti nei confronti dei suoi utenti."}
+\end{center}
+
+Identificano quindi degli obiettivi che un sistema di IA dovrebbe avere e su cui si possono basare delle categorie di metriche per costruire una valutazione efficiente. I seguenti sono gli obiettivi individuati dagli autori: 
+
+\begin{itemize}
+	\item \textbf{Etica}
+	\item \textbf{Sicurezza}
+	\item \textbf{Equità}
+	\item \textbf{Affidabilità}
+	\item \textbf{Protezione}
+	\item \textbf{Spiegabilità}
+\end{itemize}
+
+Jabborov \textit{et al.} nella loro review \textit{Taxonomy of Quality Assessment for Intelligent Software Systems}\cite{jabborov_taxonomy_2023}, presentano una classificazione di misure di qualità per sistemi di IA che si propone di integrare a framework standard come il già citato ISO/IEC 25010\cite{noauthor_isoiec_nodate} metriche utili per l'Intelligenza Artificiale. Da ciò che è emerso la qualità di un sistema dovrebbe essere misurata in base a:
+
+\begin{itemize}
+	\item \textbf{Idoneità funzionale}
+	\item \textbf{Affidabilità}
+	\item \textbf{Efficienza delle performance}
+	\item \textbf{Manutenibilità}
+	\item \textbf{Sicurezza}
+	\item \textbf{Portabilità}
+	\item \textbf{Usabilità}
+	\item \textbf{Compatibilità}
+	\item \textbf{Attributi di qualità aggiuntivi} \footnote{Questa categoria comprende attributi che non rientrano nello standard ISO/IEC 25010 ma che sono essenziali per la valutazione dell'IA (leggibilità, robustezza e protezione)}
+	\item \textbf{Considerazioni etiche}
+	\item \textbf{Scalabilità}
+	\item \textbf{Estensibilità}
+	\item \textbf{Impatto ambientale}
+\end{itemize}
+
+Siebert \textit{et al.} in \textit{Towards Guidelines for Assessing Qualities of Machine Learning Systems}\cite{siebert_towards_2020} evidenziano la complessità del compito di valutare un modello di IA e la necessità di adottare un approccio strutturato. Propongono una categorizzazione degli attributi di qualità basata su \textit{viste} o oggetti del sistema:
+
+\begin{itemize}
+	\item \textbf{Modello}: questa vista si concentra sul modello stesso in uso e considera attributi come accuratezza, precisione, robustezza e interpretabilità
+	\item \textbf{Dati}: si concentra sulla qualità dei dati utilizzati per addestrare il modello. Considera attributi come l'accuratezza dei dati, la completezza, la coerenza e la rappresentatività
+	\item \textbf{Sistema}: considera non solo il modello ma tutto il sistema nel suo complesso, includendo anche attributi come l'affidabilità, le prestazioni, la sicurezza, la scalabilità e la manutenibilità
+	\item \textbf{Infrastruttura}: si concentra sull'infrastruttura hardware e software su cui viene eseguito il sistema e vengono analizzati attributi come idoneità, prestazioni, sicurezza e scalabilità
+	\item \textbf{Ambiente}: si esaminano il contesto più ampio in cui opera il sistema di IA e aspetti come l'impatto ambientale e fattori sociali, etici e legali.
+\end{itemize}
+
+Questo approccio risulta interessante in quanto non tutte le viste sono necessariamente rilevanti per ogni caso d'uso e la scelta di quali utilizzare dipenderà dal contesto specifico e dagli obiettivi della valutazione. 
+
+Infine Li et al. in \textit{On Testing and Evaluation of Artificial Intelligence Models}\cite{li_testing_2023} propongono il seguente modello di valutazione:
+
+\begin{itemize}
+	\item \textbf{Attributi Matematici}: si focalizzano sulle performance meramente tecniche del sistema e comprendono:
+	\begin{itemize}
+		\item Performance Base
+		\item Performance specifiche per uno scenario
+		\item Robustezza
+		\item Protezione
+	\end{itemize}
+	\item \textbf{Attributi Completi o di completezza} che si riferiscono al grado di facilità con cui da un lato, il sistema può essere aggiornato, mantenuto, esteso o modificato in base a nuove esigenze, e dall'altro a quello con cui lo si può applicare a scenari reali. Essi comprendono
+	\begin{itemize}
+		\item Manutenibilità
+		\item Praticalità
+	\end{itemize}
+	\item \textbf{Proprietà Software} che considerano la qualità dell'implementazione software del sistema e comprendono
+	\begin{itemize}
+		\item Qualità del codice
+		\item Efficienza
+		\item Complessità in termini di tempo e spazio
+		\item Utilizzo delle risorse
+	\end{itemize}
+\end{itemize}
+
+\subsection{Definizione delle dimensioni di valutazione}
+Come è emerso dall'analisi della letteratura disponibile, le metriche per la valutazione dei sistemi basati su intelligenza artificiale sono suddivisibili in diverse dimensioni, ciascuna focalizzata su un aspetto specifico della qualità del sistema. È quindi opportuno definire in cosa consistono le più comuni dimensioni usate per determinare la qualità di un sistema basato su IA.
+
+\begin{itemize}
+	\item \textbf{Idoneità Funzionale}: si riferisce al grado secondo il quale il sistema soddisfa i requisiti per i quali è stato progettato. Questo può includere previsioni accurate e affidabili e la capacità di adattarsi ed elaborare dati in input complessi. Per garantire l'idoneità funzionale è necessaria un'approfondita validazione degli algoritmi di apprendimento e un'adeguata selezione dei dati su cui vengono addestrati i modelli. Per misurarla è possibile utilizzare metriche come precisione, richiamo, \textit{F1-score} e area sotto la curva \textit{Receiver Operating Characteristic} (ROC) per problemi di classificazione; errore quadratico medio (MSE), errore assoluto medio (MAE) e coefficiente di determinazione (\textit{R-squared}) per problemi di regressione e altre metriche per domini specifici. Inoltre è possibile misurare questa qualità eseguendo un confronto tra le prestazioni del sistema in esame e quelle di un essere umano. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Affidabilità}: è fondamentale per mantenere la fiducia da parte degli utenti e garantire prestazioni coerenti del sistema. Comprende aspetti come la tolleranza ai guasti, la stabilità dei modelli di IA e il fatto che questi siano recuperabili o ripristinabili. Misurare l'affidabilità richiede che venga eseguito un \textit{testing} rigoroso, che le prestazioni del modello vengano monitorate accuratamente nel corso del tempo per individuare fluttuazioni significative e che vengano implementati meccanismi per gestire input imprevisti o casi limite. Questa qualità può essere misurata tramite metriche quali il tempo medio tra i guasti (MTBF), il tempo medio di ripristino (MTTR) e i tassi di errore. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Efficienza delle performance e impatto ambientale}: misurano la reattività e l'efficienza computazionale di un software basato su IA e l'impatto che questo ha sull'ambiente. Può essere misurata utilizzando metriche come latenza, \textit{throughput}, utilizzo delle risorse (CPU, memoria, archiviazione e rete), consumo energetico e \textit{carbon footprint}. Il miglioramento di questa qualità richiede l'ottimizzazione dell'architettura sottostante il modello, l'impiego di algoritmi efficaci e l'implementazione di tecniche di calcolo parallelo o distribuito. Risulta inoltre fondamentale utilizzare hardware efficiente dal punto di vista del consumo di energia e la gestione corretta dei rifiuti elettronici generati. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Manutenibilità e scalabilità}: si tratta della facilità con cui un software basato su IA può essere modificato, aggiornato o esteso per adattarsi a nuove esigenze o a nuovi ambienti. La manutenibilità comprende aspetti come la modularità, la semplicità del modello e del codice e quanto alcune parti di questo possano essere riutilizzabili. Tale qualità può essere misurata usando metriche che stabiliscono la qualità del codice come la complessità ciclomatica o condizionale, il numero di linee di codice, la duplicazione di questo e il livello di copertura dei test. Per garantire una corretta manutenibilità è necessario che venga eseguito un design accurato e ben documentato e che vi sia una stretta aderenza a \textit{best practices} utilizzate nella scrittura di codice.  La scalabilità misura la capacità del sistema di gestire efficacemente quantità di dati sempre più grandi e può essere valutata tramite metriche come il tasso di crescita dell'utilizzo di risorse computazionali e l'abilità del sistema nel mantenere le performance costanti sotto carichi di lavoro importanti. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Sicurezza (\textit{Security})}: è una caratteristica fondamentale per i modelli di Intelligenza Artificiale in quanto questi spesso hanno accesso a dati sensibili e potrebbero essere soggetti ad attacchi esterni e ad accessi non autorizzati. La misura della sicurezza può avvenire tramite l'utilizzo di metriche come il numero di vulnerabilità rilevate, la gravità di tali queste e il tempo impiegato per porvi rimedio. Per assicurare lo sviluppo si sistemi sicuri è necessario garantire una comunicazione efficace tra i componenti la robustezza dei modelli contro attacchi avversari. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Robustezza}: la robustezza di un modello si riferisce alla sua capacità di gestire variazioni, valori anomali e rumore nei dati di input. Un modello robusto deve quindi essere in grado di mantenere un livello di accuratezza e di affidabilità adeguato anche in situazioni impreviste. Si tratta di una caratteristica fondamentale in quanto un modello non robusto potrebbe produrre risultati inaffidabili o fuorvianti causando potenziali danni o conseguenze negative. \cite{li_testing_2023} Tale qualità può essere misurata tramite diverse tecniche e metriche come l'\textit{Equalized Loss of Accuracy}\cite{siebert_towards_2020}, l'analisi di sensibilità\cite{kadir_evaluation_2023}, test con dati rumorosi o contraddittori o tecniche di regolarizzazione.
+	
+	\item \textbf{Protezione (\textit{Safety})}: riguarda la capacità di un sistema di operare senza causare danni o conseguenze negative per gli utenti, i soggetti dei dati o l'ambiente circostante. Per misurarla è possibile monitorare il numero di incidenti che provocano danni e la loro gravità, e le mitigazioni messe in atto per limitare questi danni. Garantire la \textit{safety} di un sistema richiede una documentazione precisa, un \textit{testing} rigoroso e l'adesione a \textit{best practices} e linee guida etiche ben precise. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Portabilità}: misura la facilità con cui un software basato su IA può essere trasferito da un ambiente ad un altro che differisce per l'hardware utilizzato, il sistema operativo o le piattaforme hardware utilizzate. Questa caratteristica può essere valutata tenendo traccia del numero di piattaforme supportate, del tempo impiegato per distribuire il software su una nuova piattaforma o della difficoltà riscontrata nell'adattarlo ad un nuovo ambiente. Per assicurare la portabilità di un sistema basato su IA è necessario sviluppare codice e modelli indipendenti dalla piattaforma utilizzando \textit{open standards}, librerie \textit{cross-platform} e fornendo chiare linee guida sulla distribuzione e sull'integrazione del sistema in vari ambienti. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Usabilità}: consiste nella facilità con cui gli utenti possono utilizzare, comprendere e apprendere un sistema basato su IA. Si focalizza su aspetti come l'interfaccia utente, la spiegabilità del sistema e sul fornire feedback adeguati. È possibile misurare tale qualità utilizzando metriche soggettive ottenute tramite il \textit{testing} da parte di utenti, come la soddisfazione di questi, i tassi di completamento di task forniti e la \textit{System Usability Scale} (SUS). Per garantire l'usabilità è fondamentale adottare approcci di design \textit{user-centrici}, incorporare principi di \textit{Explainable AI} e condurre sessioni di \textit{user-testing} con feedback per rifinire il sistema in modo iterativo. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Compatibilità}: è l'abilità di un software di interagire efficacemente con altri sistemi, componenti o formati di dati. Include aspetti come l'interoperabilità, lo scambio di informazioni e il design delle API. La qualità in oggetto può essere misurata con metriche come il numero di formati di dati supportati, il numero di integrazioni con altri sistemi, e il tasso di successo degli scambi di informazioni tra componenti. Per assicurare un grado di compatibilità ottimale è necessario aderire a standard aperti e fornire interfacce ben definite, fornendo supporto per vari formati di dati e protocolli di comunicazione. È inoltre importante aderire a \textit{best practices} per lo sviluppo delle API e rendere possibile l'integrazione con framework comuni. \cite{jabborov_taxonomy_2023}
+	
+	\item \textbf{Trasparenza e spiegabilità}: sono due caratteristiche la cui importanza sta diventando sempre più evidente e che si riferiscono alla capacità da parte di un sistema di rendere comprensibile il funzionamento che sta alla base del suo processo decisionale. 
+	
+	In particolare, la trasparenza consiste nel grado in cui le informazioni sul sistema, tra cui i dati di addestramento, gli algoritmi, l'architettura e il processo decisionale, siano accessibili e comprensibili da parte di utenti, sviluppatori e altre parti interessate. \cite{siebert_towards_2020}
+	
+	La spiegabilità invece si concentra sulla capacità del sistema di fornire giustificazioni precise per le sue decisioni o azioni, rendendole comprensibili agli utenti. \cite{batarseh_survey_2021} \cite{kadir_evaluation_2023}
+	
+	È possibile valutare le due dimensioni in esame sia tramite metodi più classici, come l'analisi della documentazione dei modelli, l'osservazione dell'accessibilità dei dati e la valutazione umana, sia tramite nuove metriche nate da recenti studi sull'\textit{Explainable AI} come \textit{Infidelity} o \textit{Sensivity-N} \cite{kadir_evaluation_2023}
+	
+	La mancanza di trasparenza e spiegabilità rende difficile comprendere come un algoritmo arrivi ad una determinata decisione. Questo fatto, unito alla grande complessità dei sistemi di IA, tipica soprattutto di quelli basati su reti neurali profonde, li rende simili a vere e proprie "scatole nere", limitando la possibilità di individuare e correggere eventuali errori o distorsioni e rendendo difficile il processo di attribuzione di questi. Ciò risulta pericoloso in settori in cui l'applicazione di sistemi di IA può avere un impatto profondo sulla vita delle persone, come la giustizia penale, la sanità e le risorse umane. \cite{ceravolo2025}
+	
+	\item \textbf{Equità (\textit{Fairness}) o non discriminazione}: si riferisce all'assenza di pregiudizi o discriminazioni nei sistemi di IA. Un sistema equo dovrebbe trattare tutti gli individui in modo imparziale, indipendentemente da caratteristiche come genere, razza, età, religione o altro. Siccome i modelli imparano dai dati sui quali vengono addestrati, è importante assicurarsi che questi non contengano pregiudizi (o \textit{bias}) dovuti per esempio a sovra-rappresentazioni intenzionali o accidentali di alcune parti dello spazio dei dati di ingresso. Questo potrebbe portare il modello a prendere appunto decisioni discriminatorie nei confronti di alcuni gruppi in base alle caratteristiche sopra elencate. \cite{ceravolo2025}
+	
+	\item \textbf{Responsabilità e accountability}: sono due concetti fondamentali che riguardano l'attribuzione delle conseguenze delle azioni o decisioni prese da un software basato su Intelligenza Artificiale. Data la crescente autonomia che stanno assumendo i sistemi basati su IA, risulta fondamentale definire un quadro giuridico chiaro che stabilisca a chi attribuire la responsabilità in caso di danni causati dall'IA. È inoltre importante valutare l'introduzione di forme di assicurazione per coprire i rischi associati all'utilizzo dei sistemi di Intelligenza Artificiale e lo sviluppo di standard di sicurezza rigorosi che garantiscano che questi sistemi funzionino in modo affidabile e sicuro. \cite{ceravolo2025}	
+	
+	
+	
+	
+	
+\end{itemize}
+
+

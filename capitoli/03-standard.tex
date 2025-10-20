@@ -1,0 +1,91 @@
+\chapter[Standard di qualità]{Standard di Qualità per Sistemi Software e IA}
+\label{cap:standard}
+
+Dopo aver tracciato l'evoluzione storica dell'Intelligenza Artificiale e delle metriche utilizzate per valutarne la qualità, è opportuno concentrarsi sugli sforzi di standardizzazione volti a definire framework formali per la qualità del software e la loro applicazione ai sistemi di IA.
+
+Verrà inizialmente analizzato lo standard ISO/IEC 25010, punto di riferimento ben consolidato per la valutazione del software tradizionale, evidenziandone alcune limitazioni nel contesto dell'IA.
+
+Successivamente, verrà presentato lo standard ISO/IEC 25019, pensato appositamente come estensione dello standard precedentemente citato per far fronte alle peculiarità dei sistemi basati su Intelligenza Artificiale.
+
+\section{Lo standard ISO/IEC 25010 e la necessità di adattamento per i sistemi di IA}
+Lo standard ISO/IEC 25010, anche conosciuto come SQuaRE (\textit{Systems and software Quality Requirements and Evaluation}), rappresenta uno dei principali riferimenti per la valutazione della qualità del software tradizionale. Nella sua versione più aggiornata esso definisce nove misure di qualità del prodotto \cite{iso_25010}:
+\begin{enumerate}
+	\item \textbf{Idoneità funzionale} (\textit{Functional Suitability})
+	\item \textbf{Efficienza delle prestazioni} (\textit{Performance Efficiency})
+	\item \textbf{Compatibilità} (\textit{Compatibility})
+	\item \textbf{Capacità di interazione} (\textit{Interaction Capability})
+	\item \textbf{Affidabilità} (\textit{Reliability})
+	\item \textbf{Sicurezza} (\textit{Security})
+	\item \textbf{Manutenibilità} (\textit{Maintainability})
+	\item \textbf{Flessibilità} (\textit{Flexibility})
+	\item \textbf{Protezione} (\textit{Safety})
+\end{enumerate}
+
+Ogni misura è a sua volta suddivisa in sotto-categorie che servono a fornire una valutazione più dettagliata. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25010_product_quality.png}
+	\caption{Modello di qualità del prodotto per sistemi Software secondo ISO/IEC 25010. Immagine tratta da \protect\cite{iso_25010}}
+	\label{fig:sq_software_model}
+\end{figure}
+
+Questo modello, pur essendo ampiamente accettato e applicato nel settore del software tradizionale, presenta limitazioni significative quando si tenta di applicarlo direttamente a software basato su Intelligenza Artificiale. \cite{jabborov_taxonomy_2023} Le caratteristiche peculiari dei sistemi IA, come il comportamento adattivo, l'incertezza nei risultati e l'utilizzo di enormi quantità di dati, richiedono un adattamento dello standard ISO/IEC 25010 per tener conto di nuove dimensioni di valutazione. Alcuni criteri vanno dunque rivisti nella loro definizione, mentre altri vanno aggiunti.  \cite{siebert_towards_2020}
+
+\section{Lo standard ISO/IEC 25059 specifico per IA}
+Lo standard ISO/IEC 25059 nasce con l'intento di colmare le lacune citate nel paragrafo precedente riguardanti l'applicazione dello standard SQuaRE per la valutazione di sistemi basati su Intelligenza Artificiale. Questo nuovo standard si configura come un'estensione specifica per IA del modello appena citato e si pone lo scopo di fornire un nuovo insieme ben strutturato di caratteristiche e sotto-caratteristiche per specificare, misurare e valutare la qualità dei sistemi di IA. \cite{iso_25059}. 
+
+Lo standard adotta un approccio duale e individua due prospettive complementari dalle quali analizzare la qualità dei prodotti: la \textbf{Qualità del Prodotto} (\textit{Product Quality}) e la \textbf{Qualità in Uso} (\textit{Quality in Use}). Questa suddivisione permette di valutare sia le caratteristiche intrinseche e più tecniche del sistema di IA sia l'impatto che esso ha quando opera in un contesto specifico e interagisce con l'utente finale. \cite{iso_25059}
+
+\subsection{Modello di Qualità del Prodotto}
+
+Il modello di qualità del prodotto si basa sulla struttura già ben consolidata definita nello standard ISO/IEC 25010, mantenendone molte delle caratteristiche principali e modificandone o aggiungendone alcune, comprese le sotto-caratteristiche. Una modifica fondamentale riguarda la Correttezza Funzionale (\textit{Functional Correctness}). In questo nuovo standard viene riconosciuto che i sistemi di IA, soprattutto quelli basati su \textit{Machine Learning} e su metodi probabilistici, non possono per loro natura garantire la correttezza funzionale in ogni circostanza, ma operano con un certo margine di errore atteso. Si rende pertanto necessario l'utilizzo di metriche specifiche per valutare correttamente il grado di precisione e di incidenza degli errori. \cite{iso_25059}
+
+Vengono inoltre definite le seguenti nuove sotto-caratteristiche, la cui definizione dettagliata verrà fornita nell'apposito capitolo del presente lavoro, insieme a quelle di altre dimensioni di valutazione rilevanti per i sistemi di IA disponibili in letteratura:
+
+\begin{itemize}
+	\item \textbf{Adattabilità Funzionale} (\textit{Functional Adaptability})
+	\item \textbf{Controllabilità dell'Utente} (\textit{User Controllability})
+	\item \textbf{Trasparenza} (\textit{Transparency})
+	\item \textbf{Robustezza} (\textit{Robustness})
+	\item \textbf{Intervenibilità} (\textit{Intervenability})
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25059_product_quality.png}
+	\caption{Modello di qualità del prodotto per sistemi IA secondo ISO/IEC 25059:2023. Immagine tratta da \cite{iso_25059}}
+	\label{fig:sq_product_model_ai}
+\end{figure}
+
+\subsection{Modello di Qualità in Uso}
+
+Il secondo modello presentato nello standard ISO/IEC 25059 riguarda la Qualità in Uso, che valuta l'impatto del sistema quando questo viene utilizzato in specifici contesti operativi per raggiungere determinati obiettivi. Anche questo modello deriva in parte dalla struttura proposta nell'ISO/IEC 25010, arricchendola con le seguenti sotto-caratteristiche mirate per l'Intelligenza Artificiale \cite{iso_25059}:
+
+\begin{itemize}
+	\item \textbf{Mitigazione del Rischio Sociale ed Etico} (\textit{Societal and Ethical Risk Mitigation}): misura il grado in cui un sistema basato su IA riesce a mitigare i potenziali rischi per gli utenti e più in generale la società da un punto di vista etico. I temi chiave che ricadono in questa categoria sono: 
+	\begin{itemize}
+		\item Accountability (\textit{Responsabilità})
+		\item Fariness e non discriminazione
+		\item Trasparenza e Spiegabilità
+		\item Responsabilità professionale
+		\item Promozione dei valori umani
+		\item Privacy
+		\item Controllo umano della tecnologia
+		\item Sostenibilità ambientale e pratiche lavorative
+	\end{itemize}
+	
+	\item \textbf{Trasparenza} (\textit{Transparency})
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{iso_25059_quality_in_use.png}
+	\caption{Modello di qualità in uso per sistemi IA secondo ISO/IEC 25059:2023. Immagine tratta da \cite{iso_25059}}
+	\label{fig:sq_use_model_ai}
+\end{figure}
+
+\subsection{Considerazioni finali}
+L'introduzione dello standard ISO/IEC 25059 rappresenta una solida base di partenza verso la standardizzazione della valutazione della qualità di sistemi basati su Intelligenza Artificiale, fornendo un modello ben strutturato che integra a soluzioni già ben accettate alcuni aspetti che si rivelano cruciali nella valutazione della qualità dell'IA, come l'adattabilità, la controllabilità, la robustezza e soprattutto le dimensioni etiche e sociali.
+
+Questo standard oltre a fornire una linea guida per sviluppatori stimola anche la ricerca e lo sviluppo di metriche quantitative e qualitative specifiche per le nuove caratteristiche e sotto-caratteristiche individuate.

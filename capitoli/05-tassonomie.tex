@@ -1,0 +1,138 @@
+\chapter[Tassonomie]{Tassonomie Proposte per la Valutazione dell'IA}
+\label{cap:tassonomie}
+
+Le tassonomie rappresentano uno strumento fondamentale per organizzare e dare un ordine alla complessità del campo della valutazione dell'Intelligenza Artificiale. In questo capitolo vengono analizzati alcuni esempi concreti proposti in letteratura, suddividendoli in due macro-categorie: le tassonomie basate su domini applicativi specifici e quelle invece focalizzate sulla suddivisione in categorie delle metriche e degli attributi di qualità. 
+
+\section{Tassonomie per domini applicativi}
+Le tassonomie per domini applicativi rappresentano un tentativo di classificare le metriche in base ai criteri e alle esigenze specifiche di determinati contesti operativi. A differenza di altri tipi di classificazioni, queste tassonomie sono progettate per affrontare le peculiarità e le sfide di applicazioni molto particolari. 
+
+Questo approccio nasce dalla necessità di superare i limiti delle metriche standardizzate, che spesso non riescono a catturare la complessità o le esigenze uniche di certi domini. Le tassonomie per domini applicativi, infatti, permettono una valutazione più mirata ed efficace, che tiene conto delle caratteristiche distintive di ogni ambito. Questo metodo, tuttavia, presenta una sfida: lo sviluppo di metriche che siano sia specifiche sia generalizzabili, evitando il rischio di sovra-specializzazione che potrebbe limitare il confronto tra sistemi operanti in diversi contesti. 
+
+Un esempio significativo che segue questo approccio è sicuramente la tassonomia proposta nel rapporto \textit{AI Watch. Defining Artificial Intelligence 2.0} \cite{ai_watch} della Commissione Europea e illustrata da Paolo Ceravolo in \textit{Fondamenti di Informatica per le Scienze Umanistiche} \cite{ceravolo2025}.
+Questa tassonomia ha lo scopo di offrire un quadro complessivo dell'IA, permettendo di creare collegamenti tra i suoi vari sotto-domini e rendendo più evidenti le relazioni tra le tecnologie in base alle funzioni che svolgono. Vengono quindi identificati 8 domini principali. Alcuni di questi si riferiscono ai più comuni obiettivi dei sistemi di IA mentre altri, in particolare quelli dal 6 all'8, non sono relativi a funzionalità specifiche offerte dall'IA, bensì descrivono alcune aree di studio trasversali a queste ultime. All'interno di ognuno dei domini descritti è inoltre possibile definire alcuni sotto-domini:
+
+\begin{enumerate}
+	\item \textbf{Ragionamento}: si occupa di come le macchine trasformano i dati in conoscenza e di come raggiungono conclusioni strutturate a partire da questi. Alcuni sotto-domini sono: 
+	\begin{itemize}
+		\item Rappresentazione della conoscenza
+		\item Ragionamento automatico
+		\item Ragionamento di buon senso
+	\end{itemize}
+	
+	\item \textbf{Pianificazione}: riguarda la progettazione e l'esecuzione di strategie per portare a termine compiti complessi. Viene utilizzata per esempio in robot autonomi e veicoli senza pilota. Tra i sotto-domini si trovano:
+	\begin{itemize}
+		\item Pianificazione e programmazione
+		\item Ricerca
+		\item Ottimizzazione
+	\end{itemize}
+	
+	\item \textbf{Apprendimento}: si riferisce alla capacità dei sistemi di adattarsi e migliorare in base all'esperienza e senza essere esplicitamente istruiti. Il sotto-dominio più diffuso è sicuramente l'apprendimento automatico o \textit{Machine Learning} (ML)
+	
+	\item \textbf{Comunicazione}: fa riferimento alla capacità delle macchine di capire e generare discorsi umani. Questa tecnologia è fondamentale per applicazioni come la traduzione automatica, la classificazione dei testi e la generazione automatica di contenuti. Il sotto-dominio principale è l'elaborazione di linguaggio naturale o \textit{Natural Language Processing} (NLP).
+	
+	\item \textbf{Percezione}: riguarda la capacità dei sistemi di acquisire conoscenza dell'ambiente in cui si trovano attraverso sensi virtuali come vista e udito. Tra i sotto-domini si trovano: 
+	\begin{itemize}
+		\item Visione artificiale
+		\item Elaborazione audio
+	\end{itemize}
+	
+	\item \textbf{Integrazione e Interazione}:integra la percezione, il ragionamento, l’azione e l’apprendimento.  Alcuni sotto-domini sono: 
+	\begin{itemize}
+		\item Sistemi multi-agente
+		\item Robotica e automazione
+		\item Veicoli connessi e autonomi
+	\end{itemize}
+	
+	\item \textbf{Servizi}: comprendono le piattaforme cloud, i framework di apprendimento automatico e gli assistenti virtuali che offrono strumenti avanzati di calcolo e intelligenza come servizi \textit{on-demand}, riducendo la complessità gestionale
+	
+	\item \textbf{Etica e Filosofia}: affronta le questioni filosofiche ed etiche legate ai sistemi basati su Intelligenza Artificiale. Viene posta particolare attenzione sulla garanzia che i le tecnologie sviluppate siano conformi a determinati principi etici e normative vigenti. I sotto-domini sono appunto: 
+	\begin{itemize}
+		\item Etica dell'IA
+		\item Filosofia dell'IA
+	\end{itemize}
+	
+\end{enumerate}
+
+
+
+
+
+
+
+\section{Tassonomie per categorizzazione}
+
+Questo tipo di tassonomie rappresenta un approccio che mira a sviluppare classificazioni di metriche o framework che raggruppano criteri di qualità correlati tra loro per caratteristica o funzionalità. Questo metodo offre alcuni vantaggi significativi: in \textit{primis} raggruppare i criteri di qualità in categorie ben definite permette di avere una visione d'insieme molto precisa su quali siano tutti i fattori che influenzano la qualità complessiva di un sistema. 
+
+Tale operazione favorisce il processo di andare oltre alla valutazione meramente tecnica e di considerare nuove metriche di valutazione più in linea con esigenze odierne. \cite{kharlamova_state---art_2022} Inoltre l'utilizzo di una tassonomia di questo tipo può facilitare lo scambio di informazioni tra sviluppatori, ricercatori ed utenti finali. \cite{jabborov_taxonomy_2023}. Infine le classificazioni per categoria permettono di analizzare in modo metodico i fattori che influenzano maggiormente la qualità di un sistema ed evidenziano possibili correlazioni tra aspetti tecnici e non tecnici, quale può essere quella tra robustezza ed aspetti etici. \cite{siebert_towards_2020}
+
+Di seguito verranno illustrati alcuni esempi di tassonomie basate sulla categorizzazione di metriche trovati negli studi più recenti.
+
+Batarseh \textit{et al.} in \textit{A survey on artificial intelligence assurance}\cite{batarseh_survey_2021} definiscono la valutazione di un sistema di Intelligenza Artificiale in questi termini: 
+\begin{center}
+	\textbf{"Un processo che viene applicato in tutte le fasi del ciclo di vita dell'ingegneria dell'IA per garantire che qualsiasi sistema intelligente produca risultati validi, verificati, basati sui dati, affidabili e spiegabili a un profano, etici nel contesto del suo impiego, imparziali nell'apprendimento e corretti nei confronti dei suoi utenti."}
+\end{center}
+
+Identificano quindi degli obiettivi che un sistema di IA dovrebbe avere e su cui si possono basare delle categorie di metriche per costruire una valutazione efficiente. I seguenti sono gli obiettivi individuati dagli autori: 
+
+\begin{itemize}
+	\item \textbf{Etica}
+	\item \textbf{Sicurezza}
+	\item \textbf{Equità}
+	\item \textbf{Affidabilità}
+	\item \textbf{Protezione}
+	\item \textbf{Spiegabilità}
+\end{itemize}
+
+Jabborov \textit{et al.} nella loro review \textit{Taxonomy of Quality Assessment for Intelligent Software Systems} \cite{jabborov_taxonomy_2023}, presentano una classificazione di misure di qualità per sistemi di IA che si propone di integrare a framework standard come il già citato ISO/IEC 25010 \cite{iso_25010} metriche utili per l'Intelligenza Artificiale. Da ciò che è emerso la qualità di un sistema dovrebbe essere misurata in base a:
+
+\begin{itemize}
+	\item \textbf{Idoneità funzionale}
+	\item \textbf{Affidabilità}
+	\item \textbf{Efficienza delle performance}
+	\item \textbf{Manutenibilità}
+	\item \textbf{Sicurezza}
+	\item \textbf{Portabilità}
+	\item \textbf{Usabilità}
+	\item \textbf{Compatibilità}
+	\item \textbf{Attributi di qualità aggiuntivi} \footnote{Questa categoria comprende attributi che non rientrano nello standard ISO/IEC 25010 ma che sono essenziali per la valutazione dell'IA (leggibilità, robustezza e protezione)}
+	\item \textbf{Considerazioni etiche}
+	\item \textbf{Scalabilità}
+	\item \textbf{Estensibilità}
+	\item \textbf{Impatto ambientale}
+\end{itemize}
+
+Siebert \textit{et al.} in \textit{Towards Guidelines for Assessing Qualities of Machine Learning Systems} \cite{siebert_towards_2020} evidenziano la complessità del compito di valutare un modello di IA e la necessità di adottare un approccio strutturato. Propongono una categorizzazione degli attributi di qualità basata su \textit{viste} o oggetti del sistema:
+
+\begin{itemize}
+	\item \textbf{Modello}: questa vista si concentra sul modello stesso in uso e considera attributi come accuratezza, precisione, robustezza e interpretabilità
+	\item \textbf{Dati}: si concentra sulla qualità dei dati utilizzati per addestrare il modello. Considera attributi come l'accuratezza dei dati, la completezza, la coerenza e la rappresentatività
+	\item \textbf{Sistema}: considera non solo il modello ma tutto il sistema nel suo complesso, includendo anche attributi come l'affidabilità, le prestazioni, la sicurezza, la scalabilità e la manutenibilità
+	\item \textbf{Infrastruttura}: si concentra sull'infrastruttura hardware e software su cui viene eseguito il sistema e vengono analizzati attributi come idoneità, prestazioni, sicurezza e scalabilità
+	\item \textbf{Ambiente}: si esaminano il contesto più ampio in cui opera il sistema di IA e aspetti come l'impatto ambientale e fattori sociali, etici e legali.
+\end{itemize}
+
+Questo approccio risulta interessante in quanto non tutte le viste sono necessariamente rilevanti per ogni caso d'uso e la scelta di quali utilizzare dipenderà dal contesto specifico e dagli obiettivi della valutazione. 
+
+Infine Li et al. in \textit{On Testing and Evaluation of Artificial Intelligence Models} \cite{li_testing_2023} propongono il seguente modello di valutazione:
+
+\begin{itemize}
+	\item \textbf{Attributi Matematici}: si focalizzano sulle performance meramente tecniche del sistema e comprendono:
+	\begin{itemize}
+		\item Performance Base
+		\item Performance specifiche per uno scenario
+		\item Robustezza
+		\item Protezione
+	\end{itemize}
+	\item \textbf{Attributi Completi o di completezza} che si riferiscono al grado di facilità con cui da un lato, il sistema può essere aggiornato, mantenuto, esteso o modificato in base a nuove esigenze, e dall'altro a quello con cui lo si può applicare a scenari reali. Essi comprendono
+	\begin{itemize}
+		\item Manutenibilità
+		\item Praticità
+	\end{itemize}
+	\item \textbf{Proprietà Software} che considerano la qualità dell'implementazione software del sistema e comprendono
+	\begin{itemize}
+		\item Qualità del codice
+		\item Efficienza
+		\item Complessità in termini di tempo e spazio
+		\item Utilizzo delle risorse
+	\end{itemize}
+\end{itemize}

@@ -1,0 +1,67 @@
+% **************************************************************
+% Hi! Edit this file for your presentation!
+% **************************************************************
+
+% ==================///==================///==================///
+% ==================/// LATEX'S STUFF
+% ==================///==================///==================///
+
+\documentclass[xcolor=table]{beamer}
+\usepackage{amsfonts,amsmath,oldgerm}
+\usetheme{_statale}
+\AtBeginSection{}
+\usefonttheme[onlymath]{serif}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, positioning, arrows, calc, backgrounds}
+
+\usepackage{booktabs, tabularx, multirow}
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+\newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+\titlebackground*{assets/background}
+
+% ==================///==================///==================///
+% ==================/// SPLASH PAGE
+% ==================///==================///==================///
+
+\title{Una Guida Tassonomica ai Metodi di Valutazione dell'IA}
+%\subtitle{Using \LaTeX\ to prepare slides}
+\course{Corso di laurea triennale in Informatica}
+\author{\href{mailto:leonardo.solari@studenti.unimi.it}{Leonardo Solari}}
+\IDnumber{941895}
+\relatore{Prof. Samira Maghool}
+\correlatore{Prof. Paolo Ceravolo}
+\date{Sessione di Laurea - A.A. 2024-2025}
+
+% ==================///==================///==================///
+% ==================/// START PRESENTATION
+% ==================///==================///==================///
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Indice dei Contenuti}
+	\tableofcontents
+\end{frame}
+
+\footlinecolor{maincolor}
+
+% ==================///==================///==================///
+% ==================/// BODY'S PRESENTATION
+% ==================///==================///==================///
+
+\input{sections/01-introduzione.tex}
+\input{sections/02-prospettiva.tex}
+\input{sections/03-standard.tex}
+\input{sections/04-approcci.tex}
+\input{sections/05-tassonomie.tex}
+\input{sections/06-dimensioni.tex}
+\input{sections/07-criticità.tex}
+\input{sections/08-conclusioni.tex}
+% ==================///==================///==================///
+% ==================/// END PRESENTATION
+% ==================///==================///==================///
+
+\backmatter
+\end{document}

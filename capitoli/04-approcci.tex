@@ -1,0 +1,59 @@
+\chapter[Approcci alla valutazione dell'IA]{Approcci Fondamentali alla Valutazione dell'IA}
+\label{cap:approcci}
+
+In questo capitolo vengono analizzati due approcci concettuali fondamentali trovati in letteratura per la valutazione dell'Intelligenza Artificiale: quello \textit{task-oriented} e quello \textit{ability-oriented}. Verranno analizzate le principali differenze tra i due metodi, evidenziando i vantaggi e i limiti di ciascuno.
+
+\section{Valutazione \textit{task-oriented} e \textit{ability-oriented}}
+Nell'articolo "\textit{Evaluation in Artificial Intelligence: From Task-Oriented to Ability-Oriented Measurement}" \cite{hernandez-orallo_evaluation_2017} Hernández-Orallo propone una classificazione che suddivide i metodi di valutazione dei sistemi di IA in \textit{task-oriented} e \textit{ability-oriented}.
+
+\subsection{Approccio \textit{task-oriented}}
+L'approccio \textit{task-oriented} consiste nel valutare la qualità di un sistema in base alle sue performance nello svolgere compiti molto specifici per cui questo è stato progettato, come per esempio la navigazione robotica, il riconoscimento vocale, la traduzione ecc. Il risultato atteso è misurabile e direttamente comparabile con un benchmark, e consente quindi una valutazione standardizzata e oggettiva dei sistemi, e ne facilita il confronto reciproco. 
+
+L'autore identifica in particolare tre categorie nelle quali è possibile raggruppare i metodi di valutazione utilizzati in un approccio \textit{task-oriented}:
+\begin{enumerate}
+	\item \textbf{\textit{Human Discrimination}}: questo metodo prevede che la valutazione si basi sul giudizio di esseri umani che, tramite un'attenta osservazione e interazione col sistema in oggetto, ne confrontino le performance rispetto a quelle di sistemi simili o a quelle di altri esseri umani per lo stesso compito. Tra i metodi di valutazione che ricadono in questa categoria hanno sicuramente rilevanza il già citato Test di Turing \cite{wikipedia_turing} e il feedback umano coinvolto nei metodi di RLHF (\textit{Reinforcement Learning from Human Feedback}) utilizzati per addestrare e migliorare alcuni \textit{Large Language Model} come per esempio GPT di OpenAI. Tale processo è una particolare tecnica di \textit{Machine Learning} che consiste nello sfruttare il feedback di esseri umani per ottimizzare l'efficienza di apprendimento dei modelli, in modo tale che questi possano eseguire attività più allineate agli obiettivi posti e ai desideri e alle esigenze degli utenti. Data una serie di risposte generate da parte del modello che rispondono ad una stessa richiesta, alcuni esseri umani possono indicare la propria preferenza e il proprio giudizio in merito alla qualità di ciascuna delle risposte. Queste preferenze vengono successivamente utilizzate per creare dei modelli di rendimento che serviranno al modello in esame per perfezionare automaticamente la propria politica di risposta prima di generare risultati per richieste successive. \cite{RLHF}
+	
+	È importante sottolineare che le valutazioni ottenute tramite questo metodo sono spesso molto soggettive e possono portare a risultati inconsistenti, motivo per cui è poco utilizzato.
+	
+	
+	\item \textbf{\textit{Problem Benchmarks}}: i sistemi sono valutati in base a come questi sono in grado di risolvere un set di problemi predefiniti.
+	
+	Alcuni esempi significativi di benchmark di questo tipo sono FrontierMath e GPQA.
+	
+	FrontierMath è un benchmark progettato per valutare le capacità di ragionamento matematico avanzato da parte di modelli di IA. È composto da centinaia di problemi matematici originali e particolarmente difficili, creati e verificati da esperti del settore. Gli argomenti toccati dai problemi coprono i principali rami della matematica moderna, dalla teoria dei numeri all'algebra astratta e alla geometria. La valutazione avviene tramite verifica automatizzata delle risposte numeriche o degli oggetti matematici specifici. \cite{glazer_frontiermath_2024}
+	
+	GPQA consiste invece in un dataset di domande a scelta multipla di livello universitario focalizzato sulle aree della biologia, della fisica e della chimica, progettato per essere estremamente difficile. Tutte le domande sono elaborate da esperti che ne garantiscono la validità, la difficoltà e l'oggettività. L'obiettivo principale di tale benchmark è quello di fornire una base per valutare l'abilità dei sistemi basati su Intelligenza Artificiale nel rispondere a domande la cui correttezza non è facilmente verificabile da utenti non esperti nei settori di conoscenza coinvolti. \cite{rein_gpqa_2023}
+		
+	 La principale criticità di questo approccio è che spesso le librerie di test sono pubbliche ed esiste la possibilità che vengano incluse nei dati di addestramento dei modelli, portando al cosiddetto \textit{evaluation overfitting}.
+	
+	
+	\item \textbf{\textit{Peer Confrontation}}: la valutazione viene effettuata tramite una serie di \textit{match} in cui i sistemi in esame vengono fatti competere l'uno con l'altro. Questo metodo è molto comune in ambiti come il gaming e i sistemi multi-agente e permette di ottenere informazioni precise sulle performance relative di un sistema rispetto agli altri con cui compete, anche se rende difficile osservarne a fondo le reali capacità. 
+	
+	Un esempio particolarmente attuale di valutazione effettuata tramite \textit{peer confrontation} è la piattaforma aperta \textit{Chatbot Arena}, che implementa un metodo di valutazione che tramite feedback umano stabilisce un vincitore tra LLM che vengono fatti competere tra loro. Sulla piattaforma gli utenti interagiscono in modo anonimo con due modelli: dopo aver inviato un prompt, l'utente riceve le risposte da entrambi i modelli senza sapere quale modello abbia generato quale risposta. Successivamente viene richiesto di votare quale delle due risposte sia migliore o se queste sono equivalenti. Le preferenze raccolte vengono poi utilizzate per stabilire un sistema di \textit{ranking} basato sul modello Elo, comunemente utilizzato negli scacchi o in altri giochi competitivi, nel quale ogni modello di IA è ordinato in base alla sua performance comparativa rispetto agli altri presenti nella classifica. \cite{chiang_chatbot_2024}
+	
+	
+\end{enumerate}
+
+\subsection{Valutazione \textit{ability-oriented}}
+Questo approccio si concentra sulla valutazione dei sistemi di IA in base alle loro capacità cognitive e pone enfasi sulle abilità e sulle competenze che consentono a questi di apprendere ed adattarsi a compiti nuovi e imprevisti. Il metodo \textit{ability-oriented} è stato proposto per affrontare i limiti della valutazione \textit{task-oriented} illustrati poc'anzi e mira a fornire una comprensione più completa delle capacità e del potenziale di generalizzazione di un sistema di Intelligenza Artificiale, dimostrandone varie abilità come il ragionamento, l'apprendimento e la risoluzione di problemi.
+
+La valutazione può avvenire tramite i seguenti procedimenti: 
+\begin{enumerate}
+	\item \textbf{Adattamento dei test cognitivi}: questo metodo prevede l'utilizzo di test cognitivi consolidati nella valutazione dell'intelligenza umana e animale, adattandoli per misurare al meglio le capacità cognitive dei sistemi di IA. Essi forniscono un metodo strutturato per misurare varie abilità.
+	
+	Un esempio degno di nota di adattamento dei test cognitivi per la valutazione dell'IA è il benchmark MMLU (\textit{Massive Multitask Language Understanding}). Tale benchmark è stato ideato per misurare nei modelli la conoscenza del mondo e la capacità di risoluzione dei problemi legati ad una vasta gamma di argomenti, che spaziano dalle discipline STEM alle scienze umane e sociali. Il benchmark è composto da 57 \textit{task} presentati come domande a risposta multipla e distribuiti nelle aree appena citate, selezionati per richiedere un'ampia conoscenza e una profonda comprensione per essere risolti correttamente. Molte delle domande derivano da esami standardizzati, quiz accademici e materiali di studio utilizzati per la valutazione di esseri umani a vari livelli di istruzione. L'adattamento di questi materiali in un formato testuale adatto all'input dei modelli linguistici permette di valutare quanto bene questi ultimi abbiano acquisito conoscenze e capacità di ragionamento comparabili a quelle degli esseri umani. \cite{mmlu}
+	
+	\item \textbf{Teoria algoritmica dell'informazione}: tale approccio si concentra sull'analisi della complessità e dell'efficienza degli algoritmi alla base dei sistemi valutati, misurandone la capacità di apprendimento e risoluzione dei problemi in un contesto più generalizzato. Alcuni concetti contenuti in questo ramo della Teoria dell'Informazione, come per esempio la \textbf{Complessità di Kolmogorov}, applicati per esempio alla valutazione dei LLM, sono utili per misurare la capacità di questi ultimi di comprimere il linguaggio in un certo numero di strati e parametri. \cite{complessita_savastano} \cite{complessita_wikipedia}
+	
+	
+	\item \textbf{Psicometria}: il metodo mira a integrare e standardizzare i concetti di diverse discipline, tra cui la psicometria, la cognizione comparata e la valutazione dell'IA, per creare test universali che possono essere applicati a qualsiasi sistema cognitivo. Offre una visione completa delle capacità cognitive e cerca di superare i limiti degli approcci antropocentrici, ma è ancora in una fase di sviluppo iniziale e ci sono molte questioni aperte su come definire e misurare le capacità cognitive in modo universale.
+	
+	Un esempio concreto di questo approccio è lo sviluppo di specifici benchmark psicometrici per LLM , i quali consistono in una raccolta strutturata di test e scenari progettati per valutare diverse dimensioni psicologiche dei modelli in esame. Tra gli aspetti che vengono valutati è possibile trovare la personalità, i valori e le emozioni. Rendono possibile quantificare le caratteristiche psicologiche dei modelli, facilitando il confronto tra questi e mettendo in risalto potenziali \textit{bias} o comportamenti indesiderati. \cite{li_quantifying_2024} \cite{pellert_ai_2024}
+\end{enumerate}
+
+\subsection{Approcci a confronto e conclusioni}
+I due approcci presentati offrono prospettive complementari nella valutazione dell'Intelligenza Artificiale, ma ognuno di essi presenta vantaggi e limitazioni.
+
+La valutazione \textit{task-oriented} si concentra sulle prestazioni di un sistema in compiti specifici, fornendo un metodo strutturato e standardizzato per confrontare modelli su benchmark definiti. Tuttavia, questa metodologia soffre di una visione limitata e rischia di non riflettere a pieno le capacità del sistema, soprattutto in contesti non previsti. Inoltre l'accesso ai set di problemi utilizzati per la valutazione può portare ad una forma di \textit{evaluation overfitting}. Infine, la soggettività delle valutazioni umane introduce ulteriori incoerenze. 
+
+La valutazione \textit{ability-oriented} si propone di colmare queste lacune valutando le capacità generali del sistema, come l'adattabilità, la generalizzazione e il ragionamento astratto. Tuttavia, questo approccio è solamente in una fase iniziale, con standard e pratiche ancora in via di sviluppo: definire e misurare abilità cognitive è complesso e spesso soggetto a interpretazioni variabili. Inoltre, la valutazione delle capacità richiede risorse significative e metriche sofisticate, che aumentano la complessità del processo.
